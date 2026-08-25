@@ -1,0 +1,60 @@
+{
+  "read_utc": "2026-08-25",
+  "field": "metrics()['usage']['qpu_charge_time_seconds']",
+  "note": "Charges are per job. The pre-submission estimates price circuit duration and rep_delay but not per-pub overhead, and have run 25-40% under the charge.",
+  "jobs": [
+    {
+      "tag": "e1full-20260820-211802",
+      "job_id": "da3rapeaa69c739j0ml0",
+      "charged_s": 106,
+      "instance": "DQC methods"
+    },
+    {
+      "tag": "e1rep-20260821-001127",
+      "job_id": "da3ts2s3jnrc73afhe70",
+      "charged_s": 105,
+      "instance": "DQC methods"
+    },
+    {
+      "tag": "e2e3-20260820-212925",
+      "job_id": "da3rg4u1vhnc73fk7c50",
+      "charged_s": 109,
+      "instance": "DQC methods"
+    },
+    {
+      "tag": "e1int-20260822",
+      "job_id": "da557vbotlns739bgt8g",
+      "charged_s": 47,
+      "instance": "DQC methods"
+    },
+    {
+      "tag": "e5-20260822",
+      "job_id": "da55gg61vhnc73flm6fg",
+      "charged_s": 172,
+      "instance": "DQC methods",
+      "note": "exposure sweep with the idle placed after the ancilla measurement; the knob was disconnected at one recorded round and this session yielded no reportable data"
+    },
+    {
+      "tag": "e5b-20260822",
+      "job_id": "da579tjotlns739bivdg",
+      "charged_s": 304,
+      "instance": "DQC methods",
+      "estimated_s": 216.5
+    },
+    {
+      "tag": "e5c-20260823",
+      "job_id": "da57rku1vhnc73floig0",
+      "charged_s": 471,
+      "instance": "QTM161",
+      "estimated_s": 337.7
+    },
+    {
+      "tag": "e5d-20260824",
+      "job_id": "da607ac3jnrc73ahqu2g",
+      "charged_s": 130,
+      "instance": "QTM161",
+      "estimated_s": 103.7
+    }
+  ],
+  "total_charged_s": 1444
+}

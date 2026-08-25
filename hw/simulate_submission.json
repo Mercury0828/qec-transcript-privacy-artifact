@@ -1,0 +1,79 @@
+{
+  "backend": "ibm_cleveland",
+  "num_qubits": 156,
+  "processor_type": {
+    "family": "Heron",
+    "revision": "2"
+  },
+  "usage": {
+    "instance_id": "crn:REDACTED",
+    "plan_id": "c8122eb7-fdb1-4746-841d-45bbc7678195",
+    "usage_consumed_seconds": 1282,
+    "usage_period": {
+      "start_time": "2026-07-26T01:59:08.605Z",
+      "end_time": "2026-08-23T01:59:08.605Z"
+    },
+    "usage_limit_seconds": 1800,
+    "usage_allocation_seconds": 1800,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 518
+  },
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "tier": "minimal",
+    "distances": [
+      3,
+      7
+    ],
+    "rounds_factor": 1,
+    "shots": 2000,
+    "struct_shots": 200,
+    "rep_delay_us": 250.0,
+    "stages": [
+      1
+    ],
+    "full_zoo": false,
+    "n_perm": 1000,
+    "out": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\simulate_submission.json"
+  },
+  "utc": "2026-08-23T01:59:09Z",
+  "depths": {
+    "3": {
+      "min": 49,
+      "max": 100
+    },
+    "7": {
+      "min": 113,
+      "max": 222
+    }
+  },
+  "lines": {
+    "3": [
+      27,
+      26,
+      25,
+      24,
+      23,
+      22
+    ],
+    "7": [
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      17,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21
+    ]
+  },
+  "checks": 80,
+  "failures": []
+}

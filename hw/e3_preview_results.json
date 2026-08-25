@@ -1,0 +1,639 @@
+{
+  "seed": 20260820,
+  "config": {
+    "device": "heron_typical",
+    "distance_fixed": 5,
+    "merge_rounds": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      13,
+      17,
+      23,
+      31
+    ],
+    "distances": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "merge_fixed": 9,
+    "t1_factors": [
+      1.0,
+      4.0,
+      20.0
+    ],
+    "shots": 20000,
+    "adversary_shots": 16000,
+    "full": false,
+    "out": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\e3_preview_results.json"
+  },
+  "device_preset": {
+    "name": "heron_typical",
+    "T1_us": 250.0,
+    "n_thermal": 0.01,
+    "t_2q_ns": 68.0,
+    "t_meas_ns": 1200.0,
+    "t_reset_ns": 1000.0,
+    "t_idle_extra_ns": 0.0,
+    "p_2q": 0.0015,
+    "p_idle_sym": 0.0,
+    "p_reset_residual": 0.002,
+    "p_ro_01": 0.006,
+    "p_ro_10": 0.015,
+    "p_exc_ancilla": 0.0005,
+    "p_exc_data": 0.0001,
+    "p_leak": 0.0002,
+    "p_seep": 0.1,
+    "t_round_ns": 2336.0,
+    "gamma_down": 0.00930048048626031,
+    "gamma_up": 9.30048048626031e-05,
+    "asymmetry": 0.009207475681397707
+  },
+  "arm_a_merge_rounds": [
+    {
+      "distance": 5,
+      "merge_rounds": 1,
+      "p_ls": 0.1235375,
+      "ci95": [
+        0.12125727789410289,
+        0.12581772210589712
+      ],
+      "converse_bound": 0.7529250000000001,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 3,
+      "p_ls": 0.0900125,
+      "ci95": [
+        0.08802923748648928,
+        0.09199576251351071
+      ],
+      "converse_bound": 0.819975,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 5,
+      "p_ls": 0.092575,
+      "ci95": [
+        0.09056653943842866,
+        0.09458346056157135
+      ],
+      "converse_bound": 0.81485,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 7,
+      "p_ls": 0.101875,
+      "ci95": [
+        0.09977889380524566,
+        0.10397110619475433
+      ],
+      "converse_bound": 0.79625,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 9,
+      "p_ls": 0.1118375,
+      "ci95": [
+        0.10965350812044279,
+        0.11402149187955722
+      ],
+      "converse_bound": 0.7763249999999999,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 13,
+      "p_ls": 0.1320375,
+      "ci95": [
+        0.12969159616470072,
+        0.1343834038352993
+      ],
+      "converse_bound": 0.7359249999999999,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 17,
+      "p_ls": 0.150225,
+      "ci95": [
+        0.14774909395998403,
+        0.15270090604001596
+      ],
+      "converse_bound": 0.69955,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 23,
+      "p_ls": 0.1757125,
+      "ci95": [
+        0.17307524718981154,
+        0.17834975281018844
+      ],
+      "converse_bound": 0.648575,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 31,
+      "p_ls": 0.2047625,
+      "ci95": [
+        0.20196619386710396,
+        0.207558806132896
+      ],
+      "converse_bound": 0.5904750000000001,
+      "shots_total": 80000,
+      "t1_factor": 1.0,
+      "gamma_down": 0.00930048048626031
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 1,
+      "p_ls": 0.0887,
+      "ci95": [
+        0.08672983058439128,
+        0.09067016941560872
+      ],
+      "converse_bound": 0.8226,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 3,
+      "p_ls": 0.046075,
+      "ci95": [
+        0.044622216612193163,
+        0.04752778338780683
+      ],
+      "converse_bound": 0.90785,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 5,
+      "p_ls": 0.0432,
+      "ci95": [
+        0.04179115396327349,
+        0.04460884603672651
+      ],
+      "converse_bound": 0.9136,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 7,
+      "p_ls": 0.0477625,
+      "ci95": [
+        0.04628466059148097,
+        0.04924033940851903
+      ],
+      "converse_bound": 0.904475,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 9,
+      "p_ls": 0.0530625,
+      "ci95": [
+        0.05150916334945644,
+        0.05461583665054356
+      ],
+      "converse_bound": 0.893875,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 13,
+      "p_ls": 0.0651125,
+      "ci95": [
+        0.06340278807989566,
+        0.06682221192010435
+      ],
+      "converse_bound": 0.869775,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 17,
+      "p_ls": 0.0763875,
+      "ci95": [
+        0.07454686732575538,
+        0.07822813267424461
+      ],
+      "converse_bound": 0.847225,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 23,
+      "p_ls": 0.09115,
+      "ci95": [
+        0.08915549320543899,
+        0.093144506794561
+      ],
+      "converse_bound": 0.8177,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 31,
+      "p_ls": 0.1109,
+      "ci95": [
+        0.1087240337447929,
+        0.11307596625520709
+      ],
+      "converse_bound": 0.7782,
+      "shots_total": 80000,
+      "t1_factor": 4.0,
+      "gamma_down": 0.0023332736753113315
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 1,
+      "p_ls": 0.0794375,
+      "ci95": [
+        0.07756358235074967,
+        0.08131141764925032
+      ],
+      "converse_bound": 0.841125,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 3,
+      "p_ls": 0.034275,
+      "ci95": [
+        0.033014257054555726,
+        0.035535742945444274
+      ],
+      "converse_bound": 0.93145,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 5,
+      "p_ls": 0.029625,
+      "ci95": [
+        0.02845007523764817,
+        0.030799924762351827
+      ],
+      "converse_bound": 0.94075,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 7,
+      "p_ls": 0.032425,
+      "ci95": [
+        0.031197579451700642,
+        0.03365242054829936
+      ],
+      "converse_bound": 0.93515,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 9,
+      "p_ls": 0.0362875,
+      "ci95": [
+        0.034991624293442124,
+        0.03758337570655788
+      ],
+      "converse_bound": 0.9274249999999999,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 13,
+      "p_ls": 0.0455875,
+      "ci95": [
+        0.04414205348833073,
+        0.047032946511669275
+      ],
+      "converse_bound": 0.908825,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 17,
+      "p_ls": 0.054325,
+      "ci95": [
+        0.05275434102813898,
+        0.055895658971861016
+      ],
+      "converse_bound": 0.89135,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 23,
+      "p_ls": 0.0659625,
+      "ci95": [
+        0.06424244716317437,
+        0.06768255283682562
+      ],
+      "converse_bound": 0.868075,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 31,
+      "p_ls": 0.0817375,
+      "ci95": [
+        0.07983902371041357,
+        0.08363597628958644
+      ],
+      "converse_bound": 0.836525,
+      "shots_total": 80000,
+      "t1_factor": 20.0,
+      "gamma_down": 0.0004670908790743722
+    }
+  ],
+  "arm_b_distance": [
+    {
+      "distance": 3,
+      "merge_rounds": 9,
+      "p_ls": 0.0914875,
+      "ci95": [
+        0.0894896751470044,
+        0.0934853248529956
+      ],
+      "converse_bound": 0.817025,
+      "shots_total": 80000
+    },
+    {
+      "distance": 5,
+      "merge_rounds": 9,
+      "p_ls": 0.1118375,
+      "ci95": [
+        0.10965350812044279,
+        0.11402149187955722
+      ],
+      "converse_bound": 0.7763249999999999,
+      "shots_total": 80000
+    },
+    {
+      "distance": 7,
+      "merge_rounds": 9,
+      "p_ls": 0.1316625,
+      "ci95": [
+        0.12931942384199277,
+        0.1340055761580072
+      ],
+      "converse_bound": 0.736675,
+      "shots_total": 80000
+    },
+    {
+      "distance": 9,
+      "merge_rounds": 9,
+      "p_ls": 0.1510375,
+      "ci95": [
+        0.14855609458452032,
+        0.15351890541547966
+      ],
+      "converse_bound": 0.697925,
+      "shots_total": 80000
+    },
+    {
+      "distance": 11,
+      "merge_rounds": 9,
+      "p_ls": 0.169425,
+      "ci95": [
+        0.16682550340769842,
+        0.17202449659230157
+      ],
+      "converse_bound": 0.66115,
+      "shots_total": 80000
+    }
+  ],
+  "arm_c_adversary": [
+    {
+      "distance": 3,
+      "include_merge": false,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.5428350260416667,
+      "auc_ci95": [
+        0.5301597071902484,
+        0.5534428608247899
+      ],
+      "tv_lower": 0.06645833333333334,
+      "tv_lower_ci95": [
+        0.05047051134884988,
+        0.08357449417908255
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.021666666666666667,
+      "tv_null_median": 0.009166666666666656,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "distance": 3,
+      "include_merge": true,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.9979277777777777,
+      "auc_ci95": [
+        0.9973244424965686,
+        0.9985845914438098
+      ],
+      "tv_lower": 0.9720833333333333,
+      "tv_lower_ci95": [
+        0.9679383143048546,
+        0.9770476159243089
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.025208333333333336,
+      "tv_null_median": 0.010833333333333361,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "distance": 5,
+      "include_merge": false,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.6000647135416667,
+      "auc_ci95": [
+        0.5894437127216837,
+        0.6119444871144484
+      ],
+      "tv_lower": 0.16479166666666667,
+      "tv_lower_ci95": [
+        0.149945806478679,
+        0.1890810990071998
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.023958333333333307,
+      "tv_null_median": 0.011562500000000003,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "distance": 5,
+      "include_merge": true,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.9972045572916666,
+      "auc_ci95": [
+        0.9964854266753649,
+        0.9978244826575303
+      ],
+      "tv_lower": 0.9591666666666666,
+      "tv_lower_ci95": [
+        0.9543682366327734,
+        0.9649663413003722
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.0254166666666667,
+      "tv_null_median": 0.011458333333333237,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "distance": 7,
+      "include_merge": false,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.6281159505208334,
+      "auc_ci95": [
+        0.618365380413258,
+        0.6389782984382092
+      ],
+      "tv_lower": 0.19541666666666668,
+      "tv_lower_ci95": [
+        0.18096480894933498,
+        0.21509806011505106
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.02604166666666669,
+      "tv_null_median": 0.011666666666666714,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "distance": 7,
+      "include_merge": true,
+      "merge_rounds": 9,
+      "model": "hist_gb",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.9953206597222222,
+      "auc_ci95": [
+        0.9943147805524739,
+        0.9960969496563052
+      ],
+      "tv_lower": 0.9420833333333333,
+      "tv_lower_ci95": [
+        0.9362112737948708,
+        0.9481482906523638
+      ],
+      "n_test": 9600,
+      "tv_null_floor_95": 0.025208333333333333,
+      "tv_null_median": 0.012083333333333335,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    }
+  ],
+  "arm_a_fits": {
+    "1.0": {
+      "per_round_factor": null,
+      "n_points": 2,
+      "optimal_m": 3.0,
+      "p_ls_at_optimum": 0.0900125,
+      "reason": "the minimum arrives before three points: relaxation cuts the decaying regime off before repetition can suppress the readout error"
+    },
+    "4.0": {
+      "per_round_factor": 0.8353914609212526,
+      "n_points": 3,
+      "window_m": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "optimal_m": 5.0,
+      "p_ls_at_optimum": 0.0432
+    },
+    "20.0": {
+      "per_round_factor": 0.7814625996702537,
+      "n_points": 3,
+      "window_m": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "optimal_m": 5.0,
+      "p_ls_at_optimum": 0.029625
+    }
+  },
+  "arm_b_verdict": "p_LS does not improve with distance on a line, as expected from the one-stabilizer seam"
+}

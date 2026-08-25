@@ -1,0 +1,99 @@
+{
+  "backend": "ibm_cleveland",
+  "num_qubits": 156,
+  "processor_type": {
+    "family": "Heron",
+    "revision": "2"
+  },
+  "usage": {
+    "instance_id": "crn:REDACTED",
+    "plan_id": "c8122eb7-fdb1-4746-841d-45bbc7678195",
+    "usage_consumed_seconds": 947,
+    "usage_period": {
+      "start_time": "2026-07-24T01:24:08.038Z",
+      "end_time": "2026-08-21T01:24:08.038Z"
+    },
+    "usage_limit_seconds": 1800,
+    "usage_allocation_seconds": 1800,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 853
+  },
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "tier": "minimal",
+    "distances": [
+      9,
+      11
+    ],
+    "rounds_factor": 1,
+    "shots": 2000,
+    "struct_shots": 100,
+    "rep_delay_us": 250.0,
+    "stages": [
+      1
+    ],
+    "full_zoo": false,
+    "n_perm": 1000,
+    "out": "struct_large.json"
+  },
+  "utc": "2026-08-21T01:24:08Z",
+  "depths": {
+    "9": {
+      "min": 145,
+      "max": 212
+    },
+    "11": {
+      "min": 177,
+      "max": 398
+    }
+  },
+  "lines": {
+    "9": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      58,
+      71,
+      70,
+      69,
+      78,
+      89,
+      90,
+      91,
+      98,
+      111,
+      110,
+      109
+    ],
+    "11": [
+      11,
+      18,
+      31,
+      32,
+      33,
+      39,
+      53,
+      52,
+      51,
+      58,
+      71,
+      70,
+      69,
+      78,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      99
+    ]
+  },
+  "checks": 80,
+  "failures": []
+}

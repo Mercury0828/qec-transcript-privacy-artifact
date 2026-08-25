@@ -1,0 +1,103 @@
+{
+  "tag": "e5d-20260824",
+  "backend": "ibm_cleveland",
+  "calibration": {
+    "t_2q_ns": 68.0,
+    "t_meas_ns": 2652.0,
+    "t_reset_ns": 2684.0
+  },
+  "results": {
+    "dz2r1": {
+      "d_Z": 2,
+      "rounds": 1,
+      "rows": [
+        {
+          "tau_us": 3.0,
+          "gamma": 0.038165368643194864,
+          "tv_point": 0.0,
+          "tv_lower": 0.0,
+          "model": "random_forest",
+          "n_shots": 150000,
+          "density_b0": 0.15204,
+          "density_b1": 0.15170666666666666,
+          "closed_form": 0.0053901361427499605
+        }
+      ],
+      "slope": null,
+      "slope_se": null
+    },
+    "dz2r2": {
+      "d_Z": 2,
+      "rounds": 2,
+      "rows": [
+        {
+          "tau_us": 3.0,
+          "gamma": 0.038165368643194864,
+          "tv_point": 0.014159999999999978,
+          "tv_lower": 0.006074736187383828,
+          "model": "random_forest",
+          "n_shots": 150000,
+          "density_b0": 0.13731166666666667,
+          "density_b1": 0.13992666666666667,
+          "closed_form": 0.01997643513921809
+        }
+      ],
+      "slope": null,
+      "slope_se": null
+    },
+    "dz2r3": {
+      "d_Z": 2,
+      "rounds": 3,
+      "rows": [
+        {
+          "tau_us": 3.0,
+          "gamma": 0.038165368643194864,
+          "tv_point": 0.031120000000000037,
+          "tv_lower": 0.021914632045432425,
+          "model": "mlp",
+          "n_shots": 150000,
+          "density_b0": 0.1260111111111111,
+          "density_b1": 0.1263622222222222,
+          "closed_form": 0.04168661438175927
+        }
+      ],
+      "slope": null,
+      "slope_se": null
+    },
+    "dz2t0": {
+      "d_Z": 2,
+      "rounds": 3,
+      "rows": [
+        {
+          "tau_us": 0.0,
+          "gamma": 0.024820228248721432,
+          "tv_point": 0.021519999999999984,
+          "tv_lower": 0.011992363166796027,
+          "model": "mlp",
+          "n_shots": 150000,
+          "density_b0": 0.10869777777777778,
+          "density_b1": 0.11075555555555555,
+          "closed_form": 0.019105286964281334
+        }
+      ],
+      "slope": null,
+      "slope_se": null
+    },
+    "nulldz2": {
+      "rows": [
+        {
+          "tau_us": 3.0,
+          "gamma": 0.038165368643194864,
+          "tv_point": -6.666666666665932e-05,
+          "tv_lower": 0.0,
+          "model": "mlp",
+          "n_shots": 60000,
+          "density_b0": 0.12497222222222222,
+          "density_b1": 0.125975,
+          "closed_form": 0.04168661438175927
+        }
+      ],
+      "null_level": 0.0
+    }
+  }
+}

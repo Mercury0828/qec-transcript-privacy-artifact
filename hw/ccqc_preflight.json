@@ -1,0 +1,544 @@
+{
+  "timestamp_utc": "2026-08-21T01:54:27Z",
+  "backends": [
+    {
+      "name": "ibm_cleveland",
+      "num_qubits": 156,
+      "operations": [
+        "cz",
+        "delay",
+        "id",
+        "if_else",
+        "measure",
+        "measure_2",
+        "reset",
+        "rz",
+        "sx",
+        "x"
+      ],
+      "supports_reset": true,
+      "supports_measure": true,
+      "supports_dynamic_if_else": true,
+      "max_circuits": null,
+      "processor_type": {
+        "family": "Heron",
+        "revision": "2"
+      },
+      "basis_gates": [
+        "cz",
+        "id",
+        "rz",
+        "sx",
+        "x"
+      ],
+      "max_shots": 100000,
+      "max_experiments": 300,
+      "status": {
+        "operational": true,
+        "pending_jobs": 0
+      }
+    }
+  ],
+  "tiers": {
+    "minimal": {
+      "spec": {
+        "distances": [
+          3,
+          7,
+          15
+        ],
+        "shots": 8000,
+        "repeats": 1,
+        "variants": 3,
+        "note": "fits a ~10 min/month allocation; three distances is the fewest that can show a trend"
+      },
+      "per_distance": [
+        {
+          "distance": 3,
+          "rounds": 3,
+          "qubits": 5,
+          "circuits": 6,
+          "circuit_us": 19.4,
+          "qpu_s": 12.9
+        },
+        {
+          "distance": 7,
+          "rounds": 7,
+          "qubits": 13,
+          "circuits": 6,
+          "circuit_us": 41.6,
+          "qpu_s": 14.0
+        },
+        {
+          "distance": 15,
+          "rounds": 15,
+          "qubits": 29,
+          "circuits": 6,
+          "circuit_us": 86.2,
+          "qpu_s": 16.1
+        }
+      ],
+      "total_qpu_s": 43.1,
+      "total_qpu_min": 0.72
+    },
+    "standard": {
+      "spec": {
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "shots": 20000,
+        "repeats": 2,
+        "variants": 3,
+        "note": "the pre-registered E1 sweep at a reduced distance set"
+      },
+      "per_distance": [
+        {
+          "distance": 3,
+          "rounds": 3,
+          "qubits": 5,
+          "circuits": 12,
+          "circuit_us": 19.4,
+          "qpu_s": 64.6
+        },
+        {
+          "distance": 5,
+          "rounds": 5,
+          "qubits": 9,
+          "circuits": 12,
+          "circuit_us": 30.5,
+          "qpu_s": 67.3
+        },
+        {
+          "distance": 7,
+          "rounds": 7,
+          "qubits": 13,
+          "circuits": 12,
+          "circuit_us": 41.6,
+          "qpu_s": 70.0
+        },
+        {
+          "distance": 9,
+          "rounds": 9,
+          "qubits": 17,
+          "circuits": 12,
+          "circuit_us": 52.8,
+          "qpu_s": 72.7
+        },
+        {
+          "distance": 11,
+          "rounds": 11,
+          "qubits": 21,
+          "circuits": 12,
+          "circuit_us": 63.9,
+          "qpu_s": 75.3
+        }
+      ],
+      "total_qpu_s": 350.0,
+      "total_qpu_min": 5.83
+    },
+    "full": {
+      "spec": {
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          15,
+          21
+        ],
+        "shots": 20000,
+        "repeats": 3,
+        "variants": 3,
+        "note": "the full pre-registered sweep, three repeats on separate days"
+      },
+      "per_distance": [
+        {
+          "distance": 3,
+          "rounds": 3,
+          "qubits": 5,
+          "circuits": 18,
+          "circuit_us": 19.4,
+          "qpu_s": 97.0
+        },
+        {
+          "distance": 5,
+          "rounds": 5,
+          "qubits": 9,
+          "circuits": 18,
+          "circuit_us": 30.5,
+          "qpu_s": 101.0
+        },
+        {
+          "distance": 7,
+          "rounds": 7,
+          "qubits": 13,
+          "circuits": 18,
+          "circuit_us": 41.6,
+          "qpu_s": 105.0
+        },
+        {
+          "distance": 9,
+          "rounds": 9,
+          "qubits": 17,
+          "circuits": 18,
+          "circuit_us": 52.8,
+          "qpu_s": 109.0
+        },
+        {
+          "distance": 11,
+          "rounds": 11,
+          "qubits": 21,
+          "circuits": 18,
+          "circuit_us": 63.9,
+          "qpu_s": 113.0
+        },
+        {
+          "distance": 15,
+          "rounds": 15,
+          "qubits": 29,
+          "circuits": 18,
+          "circuit_us": 86.2,
+          "qpu_s": 121.0
+        },
+        {
+          "distance": 21,
+          "rounds": 21,
+          "qubits": 41,
+          "circuits": 18,
+          "circuit_us": 119.6,
+          "qpu_s": 133.0
+        }
+      ],
+      "total_qpu_s": 779.0,
+      "total_qpu_min": 12.98
+    }
+  },
+  "active_account": {
+    "channel": "ibm_quantum_platform",
+    "url": "https://cloud.ibm.com",
+    "instance": "crn:REDACTED",
+    "verify": true,
+    "private_endpoint": false
+  },
+  "usage": {
+    "instance_id": "crn:REDACTED",
+    "plan_id": "c8122eb7-fdb1-4746-841d-45bbc7678195",
+    "usage_consumed_seconds": 947,
+    "usage_period": {
+      "start_time": "2026-07-24T01:54:28.434Z",
+      "end_time": "2026-08-21T01:54:28.434Z"
+    },
+    "usage_limit_seconds": 1800,
+    "usage_allocation_seconds": 1800,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 853
+  },
+  "lines": {
+    "3": {
+      "qubits": [
+        68,
+        69,
+        78,
+        89,
+        90,
+        91
+      ],
+      "path_cost": 0.14027278633265194,
+      "calibration": {
+        "name": "ibm_cleveland:d3",
+        "T1_us": 248.09342739651842,
+        "n_thermal": 0.01,
+        "t_2q_ns": 68.0,
+        "t_meas_ns": 2652.0,
+        "t_reset_ns": 2684.0,
+        "t_idle_extra_ns": 0.0,
+        "p_2q": 0.0008434436032794118,
+        "p_idle_sym": 0.0,
+        "p_reset_residual": 0.0,
+        "p_ro_01": 0.002685546875,
+        "p_ro_10": 0.00634765625,
+        "p_exc_ancilla": 0.0,
+        "p_exc_data": 0.0,
+        "p_leak": 0.0,
+        "p_seep": 0.0,
+        "t_round_ns": 5472.0,
+        "gamma_down": 0.021814747391908584,
+        "gamma_up": 0.00021814747391908586,
+        "asymmetry": 0.021596599917989498
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    },
+    "7": {
+      "qubits": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        39,
+        33,
+        32,
+        31,
+        18,
+        11
+      ],
+      "path_cost": 0.34698636141642625,
+      "calibration": {
+        "name": "ibm_cleveland:d7",
+        "T1_us": 228.03215578632327,
+        "n_thermal": 0.01,
+        "t_2q_ns": 68.0,
+        "t_meas_ns": 2652.0,
+        "t_reset_ns": 2684.0,
+        "t_idle_extra_ns": 0.0,
+        "p_2q": 0.0017797434386162408,
+        "p_idle_sym": 0.0,
+        "p_reset_residual": 0.0,
+        "p_ro_01": 0.004638671875,
+        "p_ro_10": 0.013671875,
+        "p_exc_ancilla": 0.0,
+        "p_exc_data": 0.0,
+        "p_leak": 0.0,
+        "p_seep": 0.0,
+        "t_round_ns": 5472.0,
+        "gamma_down": 0.02371098615147016,
+        "gamma_up": 0.0002371098615147016,
+        "asymmetry": 0.023473876289955457
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    },
+    "11": {
+      "qubits": [
+        11,
+        18,
+        31,
+        32,
+        33,
+        39,
+        53,
+        52,
+        51,
+        58,
+        71,
+        70,
+        69,
+        78,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        99
+      ],
+      "path_cost": 0.5667741272589613,
+      "calibration": {
+        "name": "ibm_cleveland:d11",
+        "T1_us": 164.43655586875926,
+        "n_thermal": 0.01,
+        "t_2q_ns": 68.0,
+        "t_meas_ns": 2652.0,
+        "t_reset_ns": 2684.0,
+        "t_idle_extra_ns": 0.0,
+        "p_2q": 0.0017797434386162408,
+        "p_idle_sym": 0.0,
+        "p_reset_residual": 0.0,
+        "p_ro_01": 0.003662109375,
+        "p_ro_10": 0.015869140625,
+        "p_exc_ancilla": 0.0,
+        "p_exc_data": 0.0,
+        "p_leak": 0.0,
+        "p_seep": 0.0,
+        "t_round_ns": 5472.0,
+        "gamma_down": 0.03272967459508003,
+        "gamma_up": 0.0003272967459508003,
+        "asymmetry": 0.03240237784912923
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    },
+    "21": {
+      "qubits": [
+        128,
+        129,
+        118,
+        109,
+        110,
+        111,
+        98,
+        91,
+        90,
+        89,
+        78,
+        69,
+        68,
+        67,
+        66,
+        65,
+        64,
+        63,
+        56,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        39,
+        33,
+        32,
+        31,
+        18,
+        11,
+        10,
+        9,
+        8,
+        7,
+        17,
+        27
+      ],
+      "path_cost": 1.1213129479289217,
+      "calibration": {
+        "name": "ibm_cleveland:d21",
+        "T1_us": 125.02283452554204,
+        "n_thermal": 0.01,
+        "t_2q_ns": 116.0,
+        "t_meas_ns": 2652.0,
+        "t_reset_ns": 2684.0,
+        "t_idle_extra_ns": 0.0,
+        "p_2q": 0.002565370333984504,
+        "p_idle_sym": 0.0,
+        "p_reset_residual": 0.0,
+        "p_ro_01": 0.013427734375,
+        "p_ro_10": 0.0263671875,
+        "p_exc_ancilla": 0.0,
+        "p_exc_data": 0.0,
+        "p_leak": 0.0,
+        "p_seep": 0.0,
+        "t_round_ns": 5568.0,
+        "gamma_down": 0.04355870267396322,
+        "gamma_up": 0.00043558702673963224,
+        "asymmetry": 0.04312311564722359
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    }
+  },
+  "certificate": {
+    "device": "ibm_cleveland:d21",
+    "distance": 11,
+    "rounds": 11,
+    "detector_degree": 12,
+    "ell_star": 12.0,
+    "constants": {
+      "c_blk": 1.0,
+      "K_rod": 1.0,
+      "C_0": 1.0,
+      "nu": 32.61938194150854
+    },
+    "eps_dep": 0.049125030368671864,
+    "eps_meas": 0.039794921875,
+    "eps_reset": 0.0,
+    "eps_coh": 0.0,
+    "eps_xtalk": 0.0,
+    "eps_leak": 0.0,
+    "eps_0": 0.08891995224367186,
+    "etabar": 0.09299316117424762,
+    "a": 8.245580216800983,
+    "kotecky_preiss_ea": 22.413810868431504,
+    "converges": false,
+    "required_eps_0": 0.004140339317669416,
+    "eps_0_excess_factor": 21.47648910421299,
+    "bound_tv": null,
+    "bound_is_trivial": null,
+    "note": "Kotecky-Preiss smallness fails, so the cluster expansion is not known to converge and the theorem is silent here. That is NOT a statement that the transcript leaks; the evidence in this regime is the measured distinguishing advantage."
+  },
+  "smoke": {
+    "job_id": "da3qvm61vhnc73fk6ov0",
+    "wall_seconds": 6.4,
+    "shots": 1000,
+    "transpiled_depth": 50,
+    "line": [
+      93,
+      94,
+      95,
+      99,
+      115
+    ],
+    "detector_shape": [
+      1000,
+      3,
+      2
+    ],
+    "detector_density": 0.050666666666666665,
+    "final_readout_mean": 0.9263333333333333,
+    "logical_error_rate": 0.079,
+    "usage_seconds": {
+      "quantum_seconds": 3.481586678
+    }
+  }
+}

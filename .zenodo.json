@@ -1,0 +1,34 @@
+{
+  "title": "Execution-transcript privacy for fault-tolerant surface-code memories: code and data",
+  "description": "<p>Everything needed to reproduce the numbers in <em>Execution-transcript privacy for fault-tolerant surface-code memories</em>: circuit construction, job submission, analysis and audit code, together with the raw per-shot detector records from <code>ibm_cleveland</code> and the per-session calibration, job identifiers and realised acquisition order.</p><p><code>hw/audit_si_constants.py</code> re-derives every constant, threshold, measured slope and certificate number quoted in the manuscript and fails if any does not reproduce. <code>hw/validate_e5_offline.py</code> rehearses the hardware experiment end to end against simulated transcripts, and the submitter refuses to run unless that rehearsal is current and passing.</p><p>No credentials are included. Running the hardware scripts requires your own IBM Quantum account and allocation.</p>",
+  "creators": [
+    {
+      "name": "Shen, Jiachen",
+      "orcid": "0000-0002-7233-497X",
+      "affiliation": "University of Houston"
+    },
+    {
+      "name": "Zhong, Hui",
+      "orcid": "0009-0005-7952-007X",
+      "affiliation": "Miami University"
+    }
+  ],
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "quantum error correction",
+    "surface code",
+    "side channels",
+    "differential privacy",
+    "syndrome extraction",
+    "fault tolerance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mercury0828/qec-transcript-privacy-artifact",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the archived release."
+title: "Execution-transcript privacy for fault-tolerant surface-code memories: code and data"
+abstract: >-
+  Circuit construction, submission, analysis and audit code for the transcript-privacy
+  study, together with the raw per-shot detector records from ibm_cleveland and the
+  per-session calibration and acquisition-order metadata needed to reproduce every
+  number in the manuscript.
+type: software
+license: MIT
+authors:
+  - family-names: Shen
+    given-names: Jiachen
+    orcid: "https://orcid.org/0000-0002-7233-497X"
+    affiliation: "Department of Electrical and Computer Engineering, University of Houston"
+  - family-names: Zhong
+    given-names: Hui
+    orcid: "https://orcid.org/0009-0005-7952-007X"
+    affiliation: "Department of Computer Science and Software Engineering, Miami University"
+keywords:
+  - quantum error correction
+  - surface code
+  - side channels
+  - differential privacy
+  - syndrome extraction

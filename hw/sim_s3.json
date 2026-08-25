@@ -1,0 +1,137 @@
+{
+  "backend": "ibm_cleveland",
+  "num_qubits": 156,
+  "processor_type": {
+    "family": "Heron",
+    "revision": "2"
+  },
+  "usage": {
+    "instance_id": "crn:REDACTED",
+    "plan_id": "c8122eb7-fdb1-4746-841d-45bbc7678195",
+    "usage_consumed_seconds": 947,
+    "usage_period": {
+      "start_time": "2026-07-24T01:29:25.966Z",
+      "end_time": "2026-08-21T01:29:25.966Z"
+    },
+    "usage_limit_seconds": 1800,
+    "usage_allocation_seconds": 1800,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 853
+  },
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "tier": "minimal",
+    "distances": [
+      3,
+      5
+    ],
+    "rounds_factor": 1,
+    "shots": 20000,
+    "struct_shots": 200,
+    "rep_delay_us": 250.0,
+    "stages": [
+      3
+    ],
+    "full_zoo": false,
+    "n_perm": 1000,
+    "out": "sim_s3.json"
+  },
+  "utc": "2026-08-21T01:29:26Z",
+  "lines": {
+    "3": [
+      68,
+      69,
+      78,
+      89,
+      90,
+      91
+    ],
+    "5": [
+      68,
+      69,
+      78,
+      89,
+      90,
+      91,
+      98,
+      111,
+      110,
+      109
+    ]
+  },
+  "damping": [
+    {
+      "distance": 3,
+      "rounds": 3,
+      "T1_us": 248.09342739651842,
+      "matched_exposure_ns": 136.0,
+      "matched_gamma": 0.0005480303608099701,
+      "full_round_ns": 5472.0,
+      "full_gamma": 0.021814747391908584,
+      "aer_density": {
+        "0": 0.0,
+        "1": 0.0010583333333333332
+      },
+      "repcode_sim_density_matched": {
+        "0": 0.0,
+        "1": 0.0008416666666666667
+      },
+      "repcode_sim_density_full": {
+        "0": 0.00965,
+        "1": 0.05125
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 5,
+      "T1_us": 243.43128975713478,
+      "matched_exposure_ns": 136.0,
+      "matched_gamma": 0.000558523175156922,
+      "full_round_ns": 5472.0,
+      "full_gamma": 0.022227860436502822,
+      "aer_density": {
+        "0": 0.0,
+        "1": 0.0012425000000000001
+      },
+      "repcode_sim_density_matched": {
+        "0": 0.0,
+        "1": 0.0011125
+      },
+      "repcode_sim_density_full": {
+        "0": 0.0115875,
+        "1": 0.053892499999999996
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    }
+  ],
+  "checks": 4,
+  "failures": []
+}

@@ -1,0 +1,101 @@
+{
+  "rep3": {
+    "d_Z": 1,
+    "rows": [
+      {
+        "tau_us": 0.0,
+        "t_round_us": 0.5,
+        "gamma": 0.0038387668699666477,
+        "tv_point": 0.015200000000000002,
+        "tv_lower": 0.005607403069075253,
+        "model": "logistic"
+      },
+      {
+        "tau_us": 3.0,
+        "t_round_us": 0.5,
+        "gamma": 0.026563881654166677,
+        "tv_point": -0.0008000000000000004,
+        "tv_lower": 0.0,
+        "model": "random_forest"
+      },
+      {
+        "tau_us": 8.0,
+        "t_round_us": 0.5,
+        "gamma": 0.06329287788459537,
+        "tv_point": 0.002800000000000004,
+        "tv_lower": 0.0,
+        "model": "grad_boost"
+      },
+      {
+        "tau_us": 18.0,
+        "t_round_us": 0.5,
+        "gamma": 0.1326456628340804,
+        "tv_point": 0.006000000000000005,
+        "tv_lower": 0.0,
+        "model": "random_forest"
+      },
+      {
+        "tau_us": 40.0,
+        "t_round_us": 0.5,
+        "gamma": 0.2676805561687491,
+        "tv_point": 0.006000000000000005,
+        "tv_lower": 0.0,
+        "model": "mlp"
+      }
+    ],
+    "local_slopes": null,
+    "fit": null
+  },
+  "code412": {
+    "d_Z": 2,
+    "rows": [
+      {
+        "tau_us": 0.0,
+        "t_round_us": 0.5,
+        "gamma": 0.0038387668699666477,
+        "tv_point": 0.16268,
+        "tv_lower": 0.1505810113802774,
+        "model": "mlp"
+      },
+      {
+        "tau_us": 3.0,
+        "t_round_us": 0.5,
+        "gamma": 0.026563881654166677,
+        "tv_point": 0.29775999999999997,
+        "tv_lower": 0.2859046408503153,
+        "model": "mlp"
+      },
+      {
+        "tau_us": 8.0,
+        "t_round_us": 0.5,
+        "gamma": 0.06329287788459537,
+        "tv_point": 0.33012,
+        "tv_lower": 0.318341201278083,
+        "model": "mlp"
+      },
+      {
+        "tau_us": 18.0,
+        "t_round_us": 0.5,
+        "gamma": 0.1326456628340804,
+        "tv_point": 0.36976,
+        "tv_lower": 0.3581617628018364,
+        "model": "mlp"
+      },
+      {
+        "tau_us": 40.0,
+        "t_round_us": 0.5,
+        "gamma": 0.2676805561687491,
+        "tv_point": 0.20556000000000002,
+        "tv_lower": 0.19336989912337238,
+        "model": "grad_boost"
+      }
+    ],
+    "local_slopes": [
+      0.3314499010947855,
+      0.12377668424336243,
+      0.15929125872079736,
+      -0.8778926835549015
+    ],
+    "fit": 0.11040198818720635
+  }
+}

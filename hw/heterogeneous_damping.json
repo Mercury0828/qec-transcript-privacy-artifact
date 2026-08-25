@@ -1,0 +1,118 @@
+{
+  "recorded at submission (spread 1.07x)": {
+    "t1_us": [
+      234.0,
+      250.0,
+      241.0,
+      246.0
+    ],
+    "rows": [
+      {
+        "tau_us": 3.0,
+        "gamma_median": 0.03419430394608414,
+        "law_median": 0.03427283085688388,
+        "law_heterogeneous": 0.0344807890510219,
+        "measured": 0.0523,
+        "lower": 0.0427
+      },
+      {
+        "tau_us": 8.0,
+        "gamma_median": 0.05382381831832195,
+        "law_median": 0.07544404924009503,
+        "law_heterogeneous": 0.0758647134827718,
+        "measured": 0.0949,
+        "lower": 0.0849
+      },
+      {
+        "tau_us": 18.0,
+        "gamma_median": 0.09189407574240782,
+        "law_median": 0.17475294217881937,
+        "law_heterogeneous": 0.17556505294541047,
+        "measured": 0.1664,
+        "lower": 0.1564
+      },
+      {
+        "tau_us": 35.0,
+        "gamma_median": 0.15313115732724136,
+        "law_median": 0.3349887790744523,
+        "law_heterogeneous": 0.33607120681611846,
+        "measured": 0.2546,
+        "lower": 0.2448
+      },
+      {
+        "tau_us": 60.0,
+        "gamma_median": 0.2357641628668279,
+        "law_median": 0.4812960442369796,
+        "law_heterogeneous": 0.48201250722899425,
+        "measured": 0.2962,
+        "lower": 0.2843
+      }
+    ],
+    "residual_median": 0.5446222323190008,
+    "residual_heterogeneous": 0.5407277863242305,
+    "violations_median": [
+      3.0,
+      8.0
+    ],
+    "violations_heterogeneous": [
+      3.0,
+      8.0
+    ]
+  },
+  "measured one calibration later (spread 2.8x)": {
+    "t1_us": [
+      180.0,
+      278.0,
+      100.0,
+      260.0
+    ],
+    "rows": [
+      {
+        "tau_us": 3.0,
+        "gamma_median": 0.03777704278137317,
+        "law_median": 0.040938251195853446,
+        "law_heterogeneous": 0.05372467044957199,
+        "measured": 0.0523,
+        "lower": 0.0427
+      },
+      {
+        "tau_us": 8.0,
+        "gamma_median": 0.05939911034734213,
+        "law_median": 0.08884481675602293,
+        "law_heterogeneous": 0.11253062988547896,
+        "measured": 0.0949,
+        "lower": 0.0849
+      },
+      {
+        "tau_us": 18.0,
+        "gamma_median": 0.10119655796685678,
+        "law_median": 0.20033436661219062,
+        "law_heterogeneous": 0.2379581369336487,
+        "measured": 0.1664,
+        "lower": 0.1564
+      },
+      {
+        "tau_us": 35.0,
+        "gamma_median": 0.1680339434122331,
+        "law_median": 0.3685447824035884,
+        "law_heterogeneous": 0.40003473459765615,
+        "measured": 0.2546,
+        "lower": 0.2448
+      },
+      {
+        "tau_us": 60.0,
+        "gamma_median": 0.25740168032430066,
+        "law_median": 0.5031956366284354,
+        "law_heterogeneous": 0.49585735558119237,
+        "measured": 0.2962,
+        "lower": 0.2843
+      }
+    ],
+    "residual_median": 0.5164269240496053,
+    "residual_heterogeneous": 0.627369963764197,
+    "violations_median": [
+      3.0
+    ],
+    "violations_heterogeneous": []
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "ok": true,
+      "label": "the rounds sweep separates a per-round leak from a preparation-only leak",
+      "detail": "gap 0.0150 against 0.0059 of confidence half-width"
+    },
+    {
+      "ok": true,
+      "label": "a per-round leak visibly accumulates with rounds",
+      "detail": "excess grows 3.93x"
+    },
+    {
+      "ok": true,
+      "label": "a preparation-only leak visibly does not",
+      "detail": "excess grows 1.18x"
+    },
+    {
+      "ok": true,
+      "label": "every cell in the sweep clears the confidence floor",
+      "detail": "lowest 0.0040"
+    },
+    {
+      "ok": true,
+      "label": "the tau = 0 cell clears the floor at 150,000 shots",
+      "detail": "lower 0.0327"
+    }
+  ],
+  "gamma_fixed": 0.03357194887696946,
+  "gamma_zero": 0.021814747391908584,
+  "law": {
+    "1": 0.0042106791685376805,
+    "2": 0.01574916511491533,
+    "3": 0.033160627832117845
+  },
+  "calibration": {
+    "per_round": 0.005,
+    "prep_only": 0.015
+  },
+  "curves": {
+    "per_round": [
+      0.009626666666666672,
+      0.026800000000000004,
+      0.05442666666666665
+    ],
+    "prep_only": [
+      0.024613333333333334,
+      0.03997333333333333,
+      0.05714666666666665
+    ]
+  },
+  "lowers": {
+    "per_round": [
+      0.003971179057307164,
+      0.019993354446798492,
+      0.04602917765254241
+    ],
+    "prep_only": [
+      0.01874970183024173,
+      0.03248051909200089,
+      0.04902084485812905
+    ]
+  },
+  "tau0": {
+    "law": 0.01502771151272364,
+    "point": 0.04034666666666667,
+    "lower": 0.03265790671291491
+  }
+}

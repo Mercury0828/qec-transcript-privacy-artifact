@@ -1,0 +1,386 @@
+{
+  "tag": "e5d-20260824",
+  "backend": "ibm_cleveland",
+  "rehearsal": false,
+  "interleave_seed": 20260823,
+  "interleave_seed_base": 20260823,
+  "label_balance_first_half": 0.6,
+  "config": {
+    "backend": "ibm_cleveland",
+    "fake": false,
+    "instance": null,
+    "instance_name": "QTM161",
+    "rep_delay_us": 50.0,
+    "interleave_seed": 20260823,
+    "optimization_level": 1,
+    "max_shots": 100000,
+    "no_null": true,
+    "no_dz2": false,
+    "mode": "discriminator",
+    "outdir": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\hw_data",
+    "tag": "e5d-20260824",
+    "dry_run": false,
+    "force": false
+  },
+  "allocation_at_submission": {
+    "consumed_s": 471,
+    "limit_s": 1200,
+    "left_s": 729
+  },
+  "exposures_us": [
+    0.0,
+    3.0,
+    8.0,
+    18.0,
+    35.0,
+    60.0
+  ],
+  "burn_in": 2,
+  "idle_where": "pre_check",
+  "calibration": {
+    "t_2q_ns": 68.0,
+    "t_meas_ns": 2652.0,
+    "t_reset_ns": 2684.0
+  },
+  "arms": [
+    {
+      "arm": "dz2r1",
+      "rounds": 1,
+      "d_Z": 2,
+      "shots": {
+        "3.0": 150000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        3.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 5472.0
+    },
+    {
+      "arm": "dz2r2",
+      "rounds": 2,
+      "d_Z": 2,
+      "shots": {
+        "3.0": 150000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        3.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 5472.0
+    },
+    {
+      "arm": "dz2r3",
+      "rounds": 3,
+      "d_Z": 2,
+      "shots": {
+        "3.0": 150000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        3.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 5472.0
+    },
+    {
+      "arm": "dz2t0",
+      "rounds": 3,
+      "d_Z": 2,
+      "shots": {
+        "0.0": 150000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        0.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 5472.0
+    },
+    {
+      "arm": "nulldz2",
+      "rounds": 3,
+      "d_Z": 0,
+      "shots": {
+        "3.0": 60000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        3.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 5472.0
+    }
+  ],
+  "lines": {
+    "dz2r1": [
+      104,
+      103,
+      102,
+      101,
+      116,
+      121,
+      122
+    ],
+    "dz2r2": [
+      104,
+      103,
+      102,
+      101,
+      116,
+      121,
+      122
+    ],
+    "dz2r3": [
+      104,
+      103,
+      102,
+      101,
+      116,
+      121,
+      122
+    ],
+    "dz2t0": [
+      104,
+      103,
+      102,
+      101,
+      116,
+      121,
+      122
+    ],
+    "nulldz2": [
+      104,
+      103,
+      102,
+      101,
+      116,
+      121,
+      122
+    ]
+  },
+  "line_stats": {
+    "dz2r1": {
+      "length": 7,
+      "physical_qubits": [
+        104,
+        103,
+        102,
+        101,
+        116,
+        121,
+        122
+      ],
+      "data_qubits": [
+        104,
+        116,
+        102,
+        122
+      ],
+      "t1_us_min": 203.1051868084572,
+      "t1_us_max": 229.1309435146284,
+      "t1_us_median": 217.71787686375012,
+      "t1_spread": 1.1281393011923193,
+      "readout_err_max": 0.016357421875,
+      "n_paths_considered": 1506
+    },
+    "dz2r2": {
+      "length": 7,
+      "physical_qubits": [
+        104,
+        103,
+        102,
+        101,
+        116,
+        121,
+        122
+      ],
+      "data_qubits": [
+        104,
+        116,
+        102,
+        122
+      ],
+      "t1_us_min": 203.1051868084572,
+      "t1_us_max": 229.1309435146284,
+      "t1_us_median": 217.71787686375012,
+      "t1_spread": 1.1281393011923193,
+      "readout_err_max": 0.016357421875,
+      "n_paths_considered": 1506
+    },
+    "dz2r3": {
+      "length": 7,
+      "physical_qubits": [
+        104,
+        103,
+        102,
+        101,
+        116,
+        121,
+        122
+      ],
+      "data_qubits": [
+        104,
+        116,
+        102,
+        122
+      ],
+      "t1_us_min": 203.1051868084572,
+      "t1_us_max": 229.1309435146284,
+      "t1_us_median": 217.71787686375012,
+      "t1_spread": 1.1281393011923193,
+      "readout_err_max": 0.016357421875,
+      "n_paths_considered": 1506
+    },
+    "dz2t0": {
+      "length": 7,
+      "physical_qubits": [
+        104,
+        103,
+        102,
+        101,
+        116,
+        121,
+        122
+      ],
+      "data_qubits": [
+        104,
+        116,
+        102,
+        122
+      ],
+      "t1_us_min": 203.1051868084572,
+      "t1_us_max": 229.1309435146284,
+      "t1_us_median": 217.71787686375012,
+      "t1_spread": 1.1281393011923193,
+      "readout_err_max": 0.016357421875,
+      "n_paths_considered": 1506
+    },
+    "nulldz2": {
+      "length": 7,
+      "physical_qubits": [
+        104,
+        103,
+        102,
+        101,
+        116,
+        121,
+        122
+      ],
+      "data_qubits": [
+        104,
+        116,
+        102,
+        122
+      ],
+      "t1_us_min": 203.1051868084572,
+      "t1_us_max": 229.1309435146284,
+      "t1_us_median": 217.71787686375012,
+      "t1_spread": 1.1281393011923193,
+      "readout_err_max": 0.016357421875,
+      "n_paths_considered": 1506
+    }
+  },
+  "gamma_note": "gamma(tau) = 1 - exp(-round_ns(tau)/T1); round_ns from calibration above",
+  "estimated_qpu_seconds": 103.6704,
+  "n_circuits": 10,
+  "label_circuit_asymmetries": [],
+  "submission_order": [
+    {
+      "index": 0,
+      "arm": "dz2r3",
+      "tau_us": 3.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 150000
+    },
+    {
+      "index": 1,
+      "arm": "dz2r2",
+      "tau_us": 3.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 150000
+    },
+    {
+      "index": 2,
+      "arm": "dz2r1",
+      "tau_us": 3.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 150000
+    },
+    {
+      "index": 3,
+      "arm": "dz2r3",
+      "tau_us": 3.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 150000
+    },
+    {
+      "index": 4,
+      "arm": "dz2r1",
+      "tau_us": 3.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 150000
+    },
+    {
+      "index": 5,
+      "arm": "dz2t0",
+      "tau_us": 0.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 150000
+    },
+    {
+      "index": 6,
+      "arm": "nulldz2",
+      "tau_us": 3.0,
+      "bit": 1,
+      "prepared_bit": 0,
+      "shots": 60000
+    },
+    {
+      "index": 7,
+      "arm": "dz2r2",
+      "tau_us": 3.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 150000
+    },
+    {
+      "index": 8,
+      "arm": "dz2t0",
+      "tau_us": 0.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 150000
+    },
+    {
+      "index": 9,
+      "arm": "nulldz2",
+      "tau_us": 3.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 60000
+    }
+  ],
+  "rep_delay_s": 4.9999999999999996e-05,
+  "job_ids": [
+    "da607ac3jnrc73ahqu2g"
+  ]
+}

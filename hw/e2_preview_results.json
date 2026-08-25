@@ -1,0 +1,1275 @@
+{
+  "seed": 20260820,
+  "config": {
+    "rounds": 12,
+    "burn_in": 2,
+    "shots": 20000,
+    "contrast_gamma": 0.03,
+    "contrast_shots": 20000,
+    "full": false,
+    "out": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\e2_preview_results.json"
+  },
+  "algebra": [
+    {
+      "name": "repetition_d3",
+      "n_qubits": 3,
+      "n_z_stabilizers": 2,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 3,
+      "validation": []
+    },
+    {
+      "name": "repetition_d5",
+      "n_qubits": 5,
+      "n_z_stabilizers": 4,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 5,
+      "validation": []
+    },
+    {
+      "name": "repetition_d7",
+      "n_qubits": 7,
+      "n_z_stabilizers": 6,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 7,
+      "validation": []
+    },
+    {
+      "name": "repetition_d9",
+      "n_qubits": 9,
+      "n_z_stabilizers": 8,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 9,
+      "validation": []
+    },
+    {
+      "name": "repetition_d11",
+      "n_qubits": 11,
+      "n_z_stabilizers": 10,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 11,
+      "validation": []
+    },
+    {
+      "name": "repetition_d21",
+      "n_qubits": 21,
+      "n_z_stabilizers": 20,
+      "d_z": 1,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^1)",
+      "n_minimum_weight_logicals": 21,
+      "validation": []
+    },
+    {
+      "name": "code_412",
+      "n_qubits": 4,
+      "n_z_stabilizers": 2,
+      "d_z": 2,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^2)",
+      "n_minimum_weight_logicals": 4,
+      "validation": []
+    },
+    {
+      "name": "rotated_surface_d3",
+      "n_qubits": 9,
+      "n_z_stabilizers": 4,
+      "d_z": 3,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^3)",
+      "n_minimum_weight_logicals": 8,
+      "validation": []
+    },
+    {
+      "name": "rotated_surface_d5",
+      "n_qubits": 25,
+      "n_z_stabilizers": 12,
+      "d_z": 5,
+      "d_z_exact": true,
+      "predicted_leak_order": "O(gamma^5)",
+      "n_minimum_weight_logicals": 52,
+      "validation": []
+    },
+    {
+      "name": "rotated_surface_d7",
+      "n_qubits": 49,
+      "n_z_stabilizers": 24,
+      "d_z": null,
+      "d_z_exact": false,
+      "predicted_leak_order": "not computed (rank > cap)",
+      "n_minimum_weight_logicals": null,
+      "validation": []
+    }
+  ],
+  "gamma_windows": {
+    "1": [
+      0.001,
+      0.0018,
+      0.0032,
+      0.0056,
+      0.01,
+      0.0135
+    ],
+    "2": [
+      0.0018,
+      0.003,
+      0.0048,
+      0.007,
+      0.009,
+      0.0105
+    ],
+    "3": [
+      0.0012,
+      0.0018,
+      0.0026,
+      0.0035,
+      0.0043,
+      0.005
+    ]
+  },
+  "perturbativity_cap": 0.5,
+  "moments": [
+    {
+      "code": "repetition_d3",
+      "d_z": 1,
+      "first_differing_weight": 1,
+      "per_weight": {
+        "1": {
+          "n_supports": 3,
+          "n_nonzero": 3,
+          "n_differing": 3
+        },
+        "2": {
+          "n_supports": 3,
+          "n_nonzero": 3,
+          "n_differing": 0
+        },
+        "3": {
+          "n_supports": 1,
+          "n_nonzero": 1,
+          "n_differing": 1
+        }
+      },
+      "max_weight_checked": 3,
+      "n_min_weight_logicals_algebra": 3,
+      "multiplicity_matches": true,
+      "order_matches": true
+    },
+    {
+      "code": "repetition_d5",
+      "d_z": 1,
+      "first_differing_weight": 1,
+      "per_weight": {
+        "1": {
+          "n_supports": 5,
+          "n_nonzero": 5,
+          "n_differing": 5
+        },
+        "2": {
+          "n_supports": 10,
+          "n_nonzero": 10,
+          "n_differing": 0
+        },
+        "3": {
+          "n_supports": 10,
+          "n_nonzero": 10,
+          "n_differing": 10
+        },
+        "4": {
+          "n_supports": 5,
+          "n_nonzero": 5,
+          "n_differing": 0
+        }
+      },
+      "max_weight_checked": 4,
+      "n_min_weight_logicals_algebra": 5,
+      "multiplicity_matches": true,
+      "order_matches": true
+    },
+    {
+      "code": "code_412",
+      "d_z": 2,
+      "first_differing_weight": 2,
+      "per_weight": {
+        "1": {
+          "n_supports": 4,
+          "n_nonzero": 0,
+          "n_differing": 0
+        },
+        "2": {
+          "n_supports": 6,
+          "n_nonzero": 6,
+          "n_differing": 4
+        },
+        "3": {
+          "n_supports": 4,
+          "n_nonzero": 0,
+          "n_differing": 0
+        },
+        "4": {
+          "n_supports": 1,
+          "n_nonzero": 1,
+          "n_differing": 0
+        }
+      },
+      "max_weight_checked": 4,
+      "n_min_weight_logicals_algebra": 4,
+      "multiplicity_matches": true,
+      "order_matches": true
+    },
+    {
+      "code": "rotated_surface_d3",
+      "d_z": 3,
+      "first_differing_weight": 3,
+      "per_weight": {
+        "1": {
+          "n_supports": 9,
+          "n_nonzero": 0,
+          "n_differing": 0
+        },
+        "2": {
+          "n_supports": 36,
+          "n_nonzero": 2,
+          "n_differing": 0
+        },
+        "3": {
+          "n_supports": 84,
+          "n_nonzero": 8,
+          "n_differing": 8
+        },
+        "4": {
+          "n_supports": 126,
+          "n_nonzero": 5,
+          "n_differing": 0
+        }
+      },
+      "max_weight_checked": 4,
+      "n_min_weight_logicals_algebra": 8,
+      "multiplicity_matches": true,
+      "order_matches": true
+    }
+  ],
+  "sweeps": {
+    "repetition_d3": [
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.001,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.042,
+        "delta_rho": 0.0019982954545454544,
+        "ci95": [
+          0.00196244951927613,
+          0.0020341413898147787
+        ],
+        "null_floor_95": 3.611239075689763e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.0019982954545454544,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.0346,
+        "tv_lower_ci95": [
+          0.03191506686598368,
+          0.037076673868771684
+        ],
+        "tv_null_floor_95": 0.002100000000000001,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.5173,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 18.9
+      },
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.0018,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.0756,
+        "delta_rho": 0.0035439772727272724,
+        "ci95": [
+          0.0034964013813108407,
+          0.003591553164143704
+        ],
+        "null_floor_95": 4.8205546664661316e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.0035439772727272724,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.0565,
+        "tv_lower_ci95": [
+          0.05368183059319076,
+          0.05944320426477782
+        ],
+        "tv_null_floor_95": 0.002599999999999998,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.52825,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 16.7
+      },
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.0032,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.13440000000000002,
+        "delta_rho": 0.006236704545454546,
+        "ci95": [
+          0.006174107150161576,
+          0.0062993019407475166
+        ],
+        "null_floor_95": 6.40719138708886e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.006236704545454546,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.0989,
+        "tv_lower_ci95": [
+          0.09473607691657304,
+          0.10300580304984278
+        ],
+        "tv_null_floor_95": 0.003799999999999998,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.54945,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 17.6
+      },
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.0056,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.2352,
+        "delta_rho": 0.010735681818181818,
+        "ci95": [
+          0.010654789496327392,
+          0.010816574140036244
+        ],
+        "null_floor_95": 8.42437778400433e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.010735681818181818,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.16985,
+        "tv_lower_ci95": [
+          0.16504664548006123,
+          0.1746907542655515
+        ],
+        "tv_null_floor_95": 0.004554999999999993,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.584925,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 20.8
+      },
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.01,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.42,
+        "delta_rho": 0.01874147727272727,
+        "ci95": [
+          0.018637334013664762,
+          0.01884562053178978
+        ],
+        "null_floor_95": 0.00011194854042325742,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.01874147727272727,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.2788,
+        "tv_lower_ci95": [
+          0.27296049799009525,
+          0.28481791774113263
+        ],
+        "tv_null_floor_95": 0.005900000000000016,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.6394,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 18.1
+      },
+      {
+        "code": "repetition_d3",
+        "d_z": 1,
+        "gamma": 0.0135,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 3,
+        "damping_events_per_shot": 0.5670000000000001,
+        "delta_rho": 0.02472534090909091,
+        "ci95": [
+          0.024608353361917055,
+          0.024842328456264762
+        ],
+        "null_floor_95": 0.00012892532474040468,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.02472534090909091,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.35683333333333334,
+        "tv_lower_ci95": [
+          0.3451272210063853,
+          0.36883674884493073
+        ],
+        "tv_null_floor_95": 0.013508333333333337,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.6784166666666667,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 17.6
+      }
+    ],
+    "repetition_d5": [
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.001,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.07,
+        "delta_rho": 0.001982954545454545,
+        "ci95": [
+          0.0019556045963504878,
+          0.0020103044945586025
+        ],
+        "null_floor_95": 2.7692973670039873e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.001982954545454545,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.0538,
+        "tv_lower_ci95": [
+          0.05086079497692341,
+          0.057221346483496735
+        ],
+        "tv_null_floor_95": 0.0028000000000000004,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.5269,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 99.9
+      },
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.0018,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.126,
+        "delta_rho": 0.0035166477272727276,
+        "ci95": [
+          0.0034803458452441114,
+          0.003552949609301344
+        ],
+        "null_floor_95": 3.711078675169379e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.0035166477272727276,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.09316666666666666,
+        "tv_lower_ci95": [
+          0.08559344781042921,
+          0.0997700770077625
+        ],
+        "tv_null_floor_95": 0.007166666666666668,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.5465833333333333,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 102.6
+      },
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.0032,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.224,
+        "delta_rho": 0.006265340909090909,
+        "ci95": [
+          0.006217405391858991,
+          0.0063132764263228265
+        ],
+        "null_floor_95": 4.9862924792210975e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.006265340909090909,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.16335,
+        "tv_lower_ci95": [
+          0.15776378651452355,
+          0.16879964518098406
+        ],
+        "tv_null_floor_95": 0.004902499999999999,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.5816749999999999,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 99.5
+      },
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.0056,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.392,
+        "delta_rho": 0.010712784090909092,
+        "ci95": [
+          0.010651072082275401,
+          0.010774496099542783
+        ],
+        "null_floor_95": 6.60262329062208e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.010712784090909092,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.2624,
+        "tv_lower_ci95": [
+          0.2554907132517512,
+          0.2677474176175395
+        ],
+        "tv_null_floor_95": 0.005804999999999994,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.6312,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 98.4
+      },
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.01,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.7000000000000001,
+        "delta_rho": 0.018731761363636364,
+        "ci95": [
+          0.01865231563000767,
+          0.018811207097265057
+        ],
+        "null_floor_95": 8.94233705937407e-05,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.018731761363636364,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.4174,
+        "tv_lower_ci95": [
+          0.41041688501411827,
+          0.4244550887840483
+        ],
+        "tv_null_floor_95": 0.007005000000000001,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.7087,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 91.5
+      },
+      {
+        "code": "repetition_d5",
+        "d_z": 1,
+        "gamma": 0.0135,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 5,
+        "damping_events_per_shot": 0.9450000000000001,
+        "delta_rho": 0.02463948863636363,
+        "ci95": [
+          0.024550415202511205,
+          0.024728562070216054
+        ],
+        "null_floor_95": 0.00010416038438321079,
+        "perm_p": 0.0,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0,
+        "rho_1": 0.02463948863636363,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.52235,
+        "tv_lower_ci95": [
+          0.5147877588345088,
+          0.5300462803897882
+        ],
+        "tv_null_floor_95": 0.007554999999999996,
+        "tv_perm_p": 0.000999000999000999,
+        "clears_null_floor": true,
+        "auc": 0.7611749999999999,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 100.3
+      }
+    ],
+    "code_412": [
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.0018,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.1008,
+        "delta_rho": 1.0833333333334048e-05,
+        "ci95": [
+          -4.4838794521095196e-05,
+          6.650546118776329e-05
+        ],
+        "null_floor_95": 5.56720981207962e-05,
+        "perm_p": 0.7029065261807803,
+        "null_method": "analytic-normal",
+        "rho_0": 0.002386969696969697,
+        "rho_1": 0.002376136363636363,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.005666666666666709,
+        "tv_lower_ci95": [
+          0.0027537449746057735,
+          0.009861062450282568
+        ],
+        "tv_null_floor_95": 0.005333333333333332,
+        "tv_perm_p": 0.03496503496503497,
+        "clears_null_floor": false,
+        "auc": 0.5027918888888889,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 38.5
+      },
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.003,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.168,
+        "delta_rho": 3.7575757575757096e-05,
+        "ci95": [
+          -3.4454852429310575e-05,
+          0.00010960636758082477
+        ],
+        "null_floor_95": 7.203061205012561e-05,
+        "perm_p": 0.30656280666871816,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0039773484848484855,
+        "rho_1": 0.004014924242424243,
+        "density_shots_per_class": 400000,
+        "tv_lower": 0.0038333333333333552,
+        "tv_lower_ci95": [
+          0.0019044771903534412,
+          0.008404968151838828
+        ],
+        "tv_null_floor_95": 0.007333333333333303,
+        "tv_perm_p": 0.3726273726273726,
+        "clears_null_floor": false,
+        "auc": 0.500544263888889,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 49.3
+      },
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.0048,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.2688,
+        "delta_rho": 6.0257575757576357e-05,
+        "ci95": [
+          1.963338727606659e-05,
+          0.00010088176423908612
+        ],
+        "null_floor_95": 4.062422632358231e-05,
+        "perm_p": 0.003646197567543684,
+        "null_method": "analytic-normal",
+        "rho_0": 0.006340333333333335,
+        "rho_1": 0.006400590909090911,
+        "density_shots_per_class": 2000000,
+        "tv_lower": 0.0024999999999999467,
+        "tv_lower_ci95": [
+          0.0013442766481721216,
+          0.008977353597242634
+        ],
+        "tv_null_floor_95": 0.008341666666666733,
+        "tv_perm_p": 0.7322677322677322,
+        "clears_null_floor": false,
+        "auc": 0.49901765277777793,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 154.6
+      },
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.007,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.392,
+        "delta_rho": 5.316666666665623e-05,
+        "ci95": [
+          4.3139927174350745e-06,
+          0.0001020193406158774
+        ],
+        "null_floor_95": 4.8852695627783416e-05,
+        "perm_p": 0.032918233511733674,
+        "null_method": "analytic-normal",
+        "rho_0": 0.009202939393939399,
+        "rho_1": 0.009256106060606055,
+        "density_shots_per_class": 2000000,
+        "tv_lower": 0.0045499999999999985,
+        "tv_lower_ci95": [
+          0.0013270870754245251,
+          0.00869683080335556
+        ],
+        "tv_null_floor_95": 0.006152499999999987,
+        "tv_perm_p": 0.13886113886113885,
+        "clears_null_floor": false,
+        "auc": 0.5011796737499999,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 156.6
+      },
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.009,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.504,
+        "delta_rho": 0.0001036515151515132,
+        "ci95": [
+          4.85099470000855e-05,
+          0.00015879308330294092
+        ],
+        "null_floor_95": 5.514165481957706e-05,
+        "perm_p": 0.00022935534588439734,
+        "null_method": "analytic-normal",
+        "rho_0": 0.011766272727272731,
+        "rho_1": 0.011869924242424244,
+        "density_shots_per_class": 2000000,
+        "tv_lower": 0.004666666666666708,
+        "tv_lower_ci95": [
+          0.0018447774836260007,
+          0.014081924862346397
+        ],
+        "tv_null_floor_95": 0.010674999999999997,
+        "tv_perm_p": 0.5254745254745254,
+        "clears_null_floor": false,
+        "auc": 0.4985166527777779,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 163.5
+      },
+      {
+        "code": "code_412",
+        "d_z": 2,
+        "gamma": 0.0105,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 4,
+        "damping_events_per_shot": 0.5880000000000001,
+        "delta_rho": 0.00013543939393940302,
+        "ci95": [
+          7.58659675735607e-05,
+          0.00019501282030524533
+        ],
+        "null_floor_95": 5.9573566782056306e-05,
+        "perm_p": 8.3493893070621e-06,
+        "null_method": "analytic-normal",
+        "rho_0": 0.013764333333333328,
+        "rho_1": 0.013899772727272731,
+        "density_shots_per_class": 2000000,
+        "tv_lower": 0.005750000000000005,
+        "tv_lower_ci95": [
+          0.0,
+          0.013580476933055113
+        ],
+        "tv_null_floor_95": 0.007050000000000001,
+        "tv_perm_p": 0.1008991008991009,
+        "clears_null_floor": false,
+        "auc": 0.50196966125,
+        "adversary_shots_per_class": 20000,
+        "best_model": "defect_density",
+        "wall_s": 157.0
+      }
+    ],
+    "rotated_surface_d3": [
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.0012,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.15119999999999997,
+        "delta_rho": 1.70454545454547e-05,
+        "ci95": [
+          -6.653950578425762e-05,
+          0.00010063041487516702
+        ],
+        "null_floor_95": 8.358452137761136e-05,
+        "perm_p": 0.6893743395911216,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0013318181818181818,
+        "rho_1": 0.0013488636363636365,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.006499999999999999,
+        "tv_lower_ci95": [
+          0.002767814688880616,
+          0.012695512495278189
+        ],
+        "tv_null_floor_95": 0.006833333333333334,
+        "tv_perm_p": 0.06993006993006994,
+        "clears_null_floor": false,
+        "auc": 0.5031252083333333,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 716.5
+      },
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.0018,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.2268,
+        "delta_rho": 3.693181818182397e-06,
+        "ci95": [
+          -9.730377609253727e-05,
+          0.00010469013972890206
+        ],
+        "null_floor_95": 0.00010099632991246961,
+        "perm_p": 0.9428627236454347,
+        "null_method": "analytic-normal",
+        "rho_0": 0.001967329545454545,
+        "rho_1": 0.0019710227272727275,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.0041666666666666675,
+        "tv_lower_ci95": [
+          0.002758138339184144,
+          0.012539467897212638
+        ],
+        "tv_null_floor_95": 0.008174999999999993,
+        "tv_perm_p": 0.4255744255744256,
+        "clears_null_floor": false,
+        "auc": 0.502490361111111,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 509.9
+      },
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.0026,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.32759999999999995,
+        "delta_rho": 6.732954545454533e-05,
+        "ci95": [
+          -5.4443296360197566e-05,
+          0.00018910238726928822
+        ],
+        "null_floor_95": 0.00012177297456227512,
+        "perm_p": 0.27849588135599446,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0029298295454545454,
+        "rho_1": 0.0028625,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.0040000000000000036,
+        "tv_lower_ci95": [
+          0.0018368994623510653,
+          0.011788811447217605
+        ],
+        "tv_null_floor_95": 0.009341666666666665,
+        "tv_perm_p": 0.5294705294705294,
+        "clears_null_floor": false,
+        "auc": 0.5011168611111113,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 502.2
+      },
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.0035,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.441,
+        "delta_rho": 4.914772727272667e-05,
+        "ci95": [
+          -9.270018345567061e-05,
+          0.00019099563800112395
+        ],
+        "null_floor_95": 0.0001418474330335651,
+        "perm_p": 0.49707024279235773,
+        "null_method": "analytic-normal",
+        "rho_0": 0.0038528409090909095,
+        "rho_1": 0.003901988636363636,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.002666666666666706,
+        "tv_lower_ci95": [
+          0.00019477194623330522,
+          0.012222318132323549
+        ],
+        "tv_null_floor_95": 0.011166666666666658,
+        "tv_perm_p": 0.7912087912087912,
+        "clears_null_floor": false,
+        "auc": 0.49715583333333335,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 466.3
+      },
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.0043,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.5418,
+        "delta_rho": 1.9886363636367754e-06,
+        "ci95": [
+          -0.00015592368674549002,
+          0.00015990095947276357
+        ],
+        "null_floor_95": 0.0001579113367429913,
+        "perm_p": 0.980307806155901,
+        "null_method": "analytic-normal",
+        "rho_0": 0.004843465909090909,
+        "rho_1": 0.004845454545454546,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.004500000000000004,
+        "tv_lower_ci95": [
+          0.001245111692175636,
+          0.016048646561560142
+        ],
+        "tv_null_floor_95": 0.012166666666666678,
+        "tv_perm_p": 0.6263736263736264,
+        "clears_null_floor": false,
+        "auc": 0.5024999444444445,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 465.4
+      },
+      {
+        "code": "rotated_surface_d3",
+        "d_z": 3,
+        "gamma": 0.005,
+        "rounds": 12,
+        "burn_in": 2,
+        "n_qubits": 9,
+        "damping_events_per_shot": 0.63,
+        "delta_rho": 1.619318181818232e-05,
+        "ci95": [
+          -0.0001544875347575102,
+          0.00018687389839387483
+        ],
+        "null_floor_95": 0.00017067968669212715,
+        "perm_p": 0.8524805319430867,
+        "null_method": "analytic-normal",
+        "rho_0": 0.005645170454545455,
+        "rho_1": 0.005661363636363637,
+        "density_shots_per_class": 40000,
+        "tv_lower": 0.012333333333333307,
+        "tv_lower_ci95": [
+          0.0049956640435664165,
+          0.022319403299506678
+        ],
+        "tv_null_floor_95": 0.013008333333333337,
+        "tv_perm_p": 0.07292707292707293,
+        "clears_null_floor": false,
+        "auc": 0.5036807499999999,
+        "adversary_shots_per_class": 20000,
+        "best_model": "logistic",
+        "wall_s": 467.2
+      }
+    ]
+  },
+  "fits": {
+    "repetition_d3": {
+      "d_z": 1,
+      "slope": 0.9730159949363502,
+      "intercept": 0.5079783738924908,
+      "r_squared": 0.9999842098963787,
+      "n_points": 5,
+      "window": [
+        0.001,
+        0.0018,
+        0.0032,
+        0.0056,
+        0.01
+      ],
+      "lever_arm": 10.0
+    },
+    "repetition_d5": {
+      "d_z": 1,
+      "slope": 0.981658467456947,
+      "intercept": 0.5579451571273853,
+      "r_squared": 0.999930951861333,
+      "n_points": 4,
+      "window": [
+        0.001,
+        0.0018,
+        0.0032,
+        0.0056
+      ],
+      "lever_arm": 5.6
+    },
+    "code_412": {
+      "d_z": 2,
+      "slope": null,
+      "n_points": 1,
+      "window": [
+        0.0048
+      ],
+      "rejected": {
+        "0.0018": "below the resolution floor",
+        "0.003": "below the resolution floor",
+        "0.007": "below the resolution floor",
+        "0.009": "outside the perturbative window",
+        "0.0105": "outside the perturbative window"
+      },
+      "reason": "fewer than 3 points survive all four criteria; no exponent fitted"
+    },
+    "rotated_surface_d3": {
+      "d_z": 3,
+      "slope": null,
+      "n_points": 0,
+      "window": [],
+      "rejected": {
+        "0.0012": "below the resolution floor",
+        "0.0018": "below the resolution floor",
+        "0.0026": "below the resolution floor",
+        "0.0035": "below the resolution floor",
+        "0.0043": "outside the perturbative window",
+        "0.005": "outside the perturbative window"
+      },
+      "reason": "fewer than 3 points survive all four criteria; no exponent fitted"
+    }
+  },
+  "contrast": [
+    {
+      "code": "repetition_d3",
+      "d_z": 1,
+      "gamma": 0.03,
+      "shots_per_class": 20000,
+      "model": "defect_density",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.809925,
+      "auc_ci95": [
+        0.8068394716738033,
+        0.8130094325574351
+      ],
+      "tv_lower": 0.61985,
+      "tv_lower_ci95": [
+        0.6136789433476066,
+        0.6260188651148701
+      ],
+      "n_test": 40000,
+      "tv_null_floor_95": 0.00764999999999999,
+      "tv_null_median": 0.0020249999999999956,
+      "tv_perm_p": 0.000999000999000999,
+      "clears_null_floor": true
+    },
+    {
+      "code": "rotated_surface_d3",
+      "d_z": 3,
+      "gamma": 0.03,
+      "shots_per_class": 20000,
+      "model": "logistic",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.5007968611111111,
+      "auc_ci95": [
+        0.490396721527297,
+        0.5100525531359233
+      ],
+      "tv_lower": 0.007833333333333248,
+      "tv_lower_ci95": [
+        0.0035181468204810145,
+        0.02536490483132331
+      ],
+      "n_test": 12000,
+      "tv_null_floor_95": 0.02099999999999999,
+      "tv_null_median": 0.009500000000000064,
+      "tv_perm_p": 0.6303696303696303,
+      "clears_null_floor": false
+    }
+  ],
+  "transient": [
+    {
+      "code": "rotated_surface_d3",
+      "prep": "direct",
+      "burn_in": 0,
+      "gamma": 0.03,
+      "model": "logistic",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.5053241388888889,
+      "auc_ci95": [
+        0.4954092634800456,
+        0.5148316947309025
+      ],
+      "tv_lower": 0.012499999999999956,
+      "tv_lower_ci95": [
+        0.006397712528396945,
+        0.03107042992299838
+      ],
+      "n_test": 12000,
+      "tv_null_floor_95": 0.02183333333333332,
+      "tv_null_median": 0.010166666666666657,
+      "tv_perm_p": 0.34965034965034963,
+      "clears_null_floor": false
+    },
+    {
+      "code": "rotated_surface_d3",
+      "prep": "post_burn",
+      "burn_in": 2,
+      "gamma": 0.03,
+      "model": "logistic",
+      "n_families": 3,
+      "alpha_corrected": 0.0033333333333333335,
+      "auc": 0.5055291111111111,
+      "auc_ci95": [
+        0.49529178527260065,
+        0.5160007731114448
+      ],
+      "tv_lower": 0.01100000000000001,
+      "tv_lower_ci95": [
+        0.0064749168665694905,
+        0.03204603871131591
+      ],
+      "n_test": 12000,
+      "tv_null_floor_95": 0.020174999999999995,
+      "tv_null_median": 0.010166666666666657,
+      "tv_perm_p": 0.45054945054945056,
+      "clears_null_floor": false
+    }
+  ],
+  "feasibility": [
+    {
+      "code": "repetition_d3",
+      "d_z": 1,
+      "n_qubits": 3,
+      "gamma_max_perturbative": 0.011904761904761904,
+      "prefactor_source": "own",
+      "prefactor": 1.831506734006734,
+      "predicted_delta_rho": 0.02180365159531826,
+      "shots_per_class_to_detect": 24.15405922548515,
+      "shots_per_class_for_identifiable_slope": 217.38653302936635,
+      "lever_arm_assumed": 3.0,
+      "shots_run": 400000,
+      "slope_feasible_at_1e7_shots": true
+    },
+    {
+      "code": "repetition_d5",
+      "d_z": 1,
+      "n_qubits": 5,
+      "gamma_max_perturbative": 0.007142857142857143,
+      "prefactor_source": "own",
+      "prefactor": 1.8251473063973058,
+      "predicted_delta_rho": 0.01303676647426647,
+      "shots_per_class_to_detect": 17.720068365922234,
+      "shots_per_class_for_identifiable_slope": 159.4806152933001,
+      "lever_arm_assumed": 3.0,
+      "shots_run": 400000,
+      "slope_feasible_at_1e7_shots": true
+    },
+    {
+      "code": "code_412",
+      "d_z": 2,
+      "n_qubits": 4,
+      "gamma_max_perturbative": 0.008928571428571428,
+      "prefactor_source": "own",
+      "prefactor": 1.2284752284753107,
+      "predicted_delta_rho": 9.793329308636086e-05,
+      "shots_per_class_to_detect": 1095067.7895030896,
+      "shots_per_class_for_identifiable_slope": 88700490.94975026,
+      "lever_arm_assumed": 3.0,
+      "shots_run": 2000000,
+      "slope_feasible_at_1e7_shots": false
+    },
+    {
+      "code": "rotated_surface_d3",
+      "d_z": 3,
+      "n_qubits": 9,
+      "gamma_max_perturbative": 0.003968253968253968,
+      "prefactor_source": "reference",
+      "prefactor": 1.831506734006734,
+      "predicted_delta_rho": 1.1444765471633417e-07,
+      "shots_per_class_to_detect": 131517925916.21393,
+      "shots_per_class_for_identifiable_slope": 95876567992919.95,
+      "lever_arm_assumed": 3.0,
+      "shots_run": 40000,
+      "slope_feasible_at_1e7_shots": false
+    }
+  ],
+  "refinements": [
+    {
+      "code": "code_412",
+      "density_shots_per_class": 2000000,
+      "adversary_shots_per_class": 20000,
+      "gammas_rerun": [
+        0.0048,
+        0.007,
+        0.009,
+        0.0105
+      ],
+      "previous_density_shots_per_class": 400000,
+      "slope": null
+    }
+  ]
+}

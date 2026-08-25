@@ -1,0 +1,179 @@
+{
+  "tag": "e5-20260822",
+  "backend": "ibm_cleveland",
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "rep_delay_us": 50.0,
+    "interleave_seed": 20260822,
+    "optimization_level": 1,
+    "outdir": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\hw_data",
+    "tag": "e5-20260822",
+    "dry_run": false
+  },
+  "exposures_us": [
+    0.0,
+    3.0,
+    8.0,
+    18.0,
+    40.0
+  ],
+  "burn_in": 2,
+  "arms": [
+    {
+      "arm": "rep3",
+      "rounds": 1,
+      "d_Z": 1,
+      "shots": 20000
+    },
+    {
+      "arm": "code412",
+      "rounds": 2,
+      "d_Z": 2,
+      "shots": 100000
+    }
+  ],
+  "estimated_qpu_seconds": 150.92000000000002,
+  "n_circuits": 20,
+  "submission_order": [
+    {
+      "index": 0,
+      "arm": "code412",
+      "tau_us": 8.0,
+      "bit": 0
+    },
+    {
+      "index": 1,
+      "arm": "code412",
+      "tau_us": 18.0,
+      "bit": 0
+    },
+    {
+      "index": 2,
+      "arm": "rep3",
+      "tau_us": 0.0,
+      "bit": 0
+    },
+    {
+      "index": 3,
+      "arm": "code412",
+      "tau_us": 3.0,
+      "bit": 1
+    },
+    {
+      "index": 4,
+      "arm": "rep3",
+      "tau_us": 0.0,
+      "bit": 1
+    },
+    {
+      "index": 5,
+      "arm": "rep3",
+      "tau_us": 18.0,
+      "bit": 1
+    },
+    {
+      "index": 6,
+      "arm": "code412",
+      "tau_us": 0.0,
+      "bit": 0
+    },
+    {
+      "index": 7,
+      "arm": "code412",
+      "tau_us": 40.0,
+      "bit": 1
+    },
+    {
+      "index": 8,
+      "arm": "rep3",
+      "tau_us": 40.0,
+      "bit": 0
+    },
+    {
+      "index": 9,
+      "arm": "rep3",
+      "tau_us": 40.0,
+      "bit": 1
+    },
+    {
+      "index": 10,
+      "arm": "rep3",
+      "tau_us": 18.0,
+      "bit": 0
+    },
+    {
+      "index": 11,
+      "arm": "code412",
+      "tau_us": 18.0,
+      "bit": 1
+    },
+    {
+      "index": 12,
+      "arm": "rep3",
+      "tau_us": 8.0,
+      "bit": 0
+    },
+    {
+      "index": 13,
+      "arm": "rep3",
+      "tau_us": 8.0,
+      "bit": 1
+    },
+    {
+      "index": 14,
+      "arm": "code412",
+      "tau_us": 40.0,
+      "bit": 0
+    },
+    {
+      "index": 15,
+      "arm": "rep3",
+      "tau_us": 3.0,
+      "bit": 1
+    },
+    {
+      "index": 16,
+      "arm": "code412",
+      "tau_us": 3.0,
+      "bit": 0
+    },
+    {
+      "index": 17,
+      "arm": "code412",
+      "tau_us": 8.0,
+      "bit": 1
+    },
+    {
+      "index": 18,
+      "arm": "rep3",
+      "tau_us": 3.0,
+      "bit": 0
+    },
+    {
+      "index": 19,
+      "arm": "code412",
+      "tau_us": 0.0,
+      "bit": 1
+    }
+  ],
+  "depths": {
+    "code412": {
+      "min": 237,
+      "max": 241
+    },
+    "rep3": {
+      "min": 36,
+      "max": 39
+    }
+  },
+  "rep_delay_s": 4.9999999999999996e-05,
+  "job_ids": [
+    "da55gg61vhnc73flm6fg"
+  ],
+  "usage_seconds": [
+    {
+      "quantum_seconds": 236.498867953
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "tag": "20260820-212845",
+  "backend": "ibm_cleveland",
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "arms": [
+      "e2",
+      "e3"
+    ],
+    "e2_rounds": 10,
+    "e2_burn_in": 2,
+    "e3_distances": [
+      3,
+      5,
+      7
+    ],
+    "e3_merge_rounds": [
+      1,
+      3,
+      5,
+      9,
+      17
+    ],
+    "shots": 20000,
+    "rep_delay_us": 50.0,
+    "optimization_level": 2,
+    "outdir": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\hw_data",
+    "tag": "20260820-212845"
+  },
+  "lines": {
+    "3": [
+      69,
+      78,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      99,
+      115
+    ],
+    "5": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      39,
+      33,
+      32,
+      31,
+      18,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6
+    ],
+    "7": [
+      27,
+      17,
+      7,
+      8,
+      9,
+      10,
+      11,
+      18,
+      31,
+      32,
+      33,
+      39,
+      53,
+      52,
+      51,
+      58,
+      71,
+      70,
+      69,
+      78,
+      89,
+      90,
+      91,
+      98,
+      111,
+      110,
+      109
+    ]
+  },
+  "calibration": {
+    "3": {
+      "name": "ibm_cleveland:e3d3",
+      "T1_us": 187.54417206963058,
+      "n_thermal": 0.01,
+      "t_2q_ns": 68.0,
+      "t_meas_ns": 2652.0,
+      "t_reset_ns": 2684.0,
+      "t_idle_extra_ns": 0.0,
+      "p_2q": 0.0008434436032794118,
+      "p_idle_sym": 0.0,
+      "p_reset_residual": 0.0,
+      "p_ro_01": 0.004638671875,
+      "p_ro_10": 0.0107421875,
+      "p_exc_ancilla": 0.0,
+      "p_exc_data": 0.0,
+      "p_leak": 0.0,
+      "p_seep": 0.0,
+      "t_round_ns": 5472.0,
+      "gamma_down": 0.02875558372424447,
+      "gamma_up": 0.0002875558372424447,
+      "asymmetry": 0.028468027887002027
+    },
+    "5": {
+      "name": "ibm_cleveland:e3d5",
+      "T1_us": 167.79737083593668,
+      "n_thermal": 0.01,
+      "t_2q_ns": 68.0,
+      "t_meas_ns": 2652.0,
+      "t_reset_ns": 2684.0,
+      "t_idle_extra_ns": 0.0,
+      "p_2q": 0.0017797434386162408,
+      "p_idle_sym": 0.0,
+      "p_reset_residual": 0.0,
+      "p_ro_01": 0.005859375,
+      "p_ro_10": 0.013671875,
+      "p_exc_ancilla": 0.0,
+      "p_exc_data": 0.0,
+      "p_leak": 0.0,
+      "p_seep": 0.0,
+      "t_round_ns": 5472.0,
+      "gamma_down": 0.03208476361505863,
+      "gamma_up": 0.00032084763615058634,
+      "asymmetry": 0.03176391597890804
+    },
+    "7": {
+      "name": "ibm_cleveland:e3d7",
+      "T1_us": 164.43655586875926,
+      "n_thermal": 0.01,
+      "t_2q_ns": 116.0,
+      "t_meas_ns": 2652.0,
+      "t_reset_ns": 2684.0,
+      "t_idle_extra_ns": 0.0,
+      "p_2q": 0.0023662267745483273,
+      "p_idle_sym": 0.0,
+      "p_reset_residual": 0.0,
+      "p_ro_01": 0.005859375,
+      "p_ro_10": 0.0263671875,
+      "p_exc_ancilla": 0.0,
+      "p_exc_data": 0.0,
+      "p_leak": 0.0,
+      "p_seep": 0.0,
+      "t_round_ns": 5568.0,
+      "gamma_down": 0.03329421360673224,
+      "gamma_up": 0.00033294213606732237,
+      "asymmetry": 0.03296127147066492
+    }
+  },
+  "estimated_qpu_min": 1.6323706666666669,
+  "n_circuits": 64,
+  "routing": [
+    {
+      "arm": "e2",
+      "label": "repetition_d3",
+      "depth": 132,
+      "swaps": 0,
+      "two_qubit": 48
+    },
+    {
+      "arm": "e2",
+      "label": "repetition_d3",
+      "depth": 132,
+      "swaps": 0,
+      "two_qubit": 48
+    },
+    {
+      "arm": "e2",
+      "label": "rotated_surface_d3",
+      "depth": 1616,
+      "swaps": 0,
+      "two_qubit": 1125
+    },
+    {
+      "arm": "e2",
+      "label": "rotated_surface_d3",
+      "depth": 1616,
+      "swaps": 0,
+      "two_qubit": 1125
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m1",
+      "depth": 112,
+      "swaps": 0,
+      "two_qubit": 58
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m1",
+      "depth": 113,
+      "swaps": 0,
+      "two_qubit": 58
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m1",
+      "depth": 113,
+      "swaps": 0,
+      "two_qubit": 58
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m1",
+      "depth": 113,
+      "swaps": 0,
+      "two_qubit": 58
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m3",
+      "depth": 144,
+      "swaps": 0,
+      "two_qubit": 78
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m3",
+      "depth": 145,
+      "swaps": 0,
+      "two_qubit": 78
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m3",
+      "depth": 145,
+      "swaps": 0,
+      "two_qubit": 78
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m3",
+      "depth": 145,
+      "swaps": 0,
+      "two_qubit": 78
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m5",
+      "depth": 176,
+      "swaps": 0,
+      "two_qubit": 98
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m5",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 98
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m5",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 98
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m5",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 98
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m9",
+      "depth": 240,
+      "swaps": 0,
+      "two_qubit": 138
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m9",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 138
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m9",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 138
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m9",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 138
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m17",
+      "depth": 368,
+      "swaps": 0,
+      "two_qubit": 218
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m17",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 218
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m17",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 218
+    },
+    {
+      "arm": "e3",
+      "label": "d3_m17",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 218
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m1",
+      "depth": 176,
+      "swaps": 0,
+      "two_qubit": 178
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m1",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 178
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m1",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 178
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m1",
+      "depth": 177,
+      "swaps": 0,
+      "two_qubit": 178
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m3",
+      "depth": 208,
+      "swaps": 0,
+      "two_qubit": 214
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m3",
+      "depth": 209,
+      "swaps": 0,
+      "two_qubit": 214
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m3",
+      "depth": 209,
+      "swaps": 0,
+      "two_qubit": 214
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m3",
+      "depth": 209,
+      "swaps": 0,
+      "two_qubit": 214
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m5",
+      "depth": 240,
+      "swaps": 0,
+      "two_qubit": 250
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m5",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 250
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m5",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 250
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m5",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 250
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m9",
+      "depth": 304,
+      "swaps": 0,
+      "two_qubit": 322
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m9",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 322
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m9",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 322
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m9",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 322
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m17",
+      "depth": 432,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m17",
+      "depth": 433,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m17",
+      "depth": 433,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d5_m17",
+      "depth": 433,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m1",
+      "depth": 240,
+      "swaps": 0,
+      "two_qubit": 362
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m1",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 362
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m1",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 362
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m1",
+      "depth": 241,
+      "swaps": 0,
+      "two_qubit": 362
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m3",
+      "depth": 272,
+      "swaps": 0,
+      "two_qubit": 414
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m3",
+      "depth": 273,
+      "swaps": 0,
+      "two_qubit": 414
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m3",
+      "depth": 273,
+      "swaps": 0,
+      "two_qubit": 414
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m3",
+      "depth": 273,
+      "swaps": 0,
+      "two_qubit": 414
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m5",
+      "depth": 304,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m5",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m5",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m5",
+      "depth": 305,
+      "swaps": 0,
+      "two_qubit": 466
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m9",
+      "depth": 368,
+      "swaps": 0,
+      "two_qubit": 570
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m9",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 570
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m9",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 570
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m9",
+      "depth": 369,
+      "swaps": 0,
+      "two_qubit": 570
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m17",
+      "depth": 496,
+      "swaps": 0,
+      "two_qubit": 778
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m17",
+      "depth": 497,
+      "swaps": 0,
+      "two_qubit": 778
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m17",
+      "depth": 497,
+      "swaps": 0,
+      "two_qubit": 778
+    },
+    {
+      "arm": "e3",
+      "label": "d7_m17",
+      "depth": 497,
+      "swaps": 0,
+      "two_qubit": 778
+    }
+  ],
+  "submitted_utc": null
+}

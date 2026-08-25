@@ -1,0 +1,167 @@
+{
+  "backend": "ibm_cleveland",
+  "num_qubits": 156,
+  "processor_type": {
+    "family": "Heron",
+    "revision": "2"
+  },
+  "usage": {
+    "instance_id": "crn:REDACTED",
+    "plan_id": "c8122eb7-fdb1-4746-841d-45bbc7678195",
+    "usage_consumed_seconds": 947,
+    "usage_period": {
+      "start_time": "2026-07-24T01:26:03.563Z",
+      "end_time": "2026-08-21T01:26:03.563Z"
+    },
+    "usage_limit_seconds": 1800,
+    "usage_allocation_seconds": 1800,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 853
+  },
+  "config": {
+    "backend": "ibm_cleveland",
+    "instance": null,
+    "tier": "minimal",
+    "distances": [
+      3,
+      5
+    ],
+    "rounds_factor": 1,
+    "shots": 4000,
+    "struct_shots": 200,
+    "rep_delay_us": 250.0,
+    "stages": [
+      3,
+      4
+    ],
+    "full_zoo": false,
+    "n_perm": 1000,
+    "out": "sim_s3s4.json"
+  },
+  "utc": "2026-08-21T01:26:04Z",
+  "lines": {
+    "3": [
+      68,
+      69,
+      78,
+      89,
+      90,
+      91
+    ],
+    "5": [
+      68,
+      69,
+      78,
+      89,
+      90,
+      91,
+      98,
+      111,
+      110,
+      109
+    ]
+  },
+  "damping": [
+    {
+      "distance": 3,
+      "rounds": 3,
+      "T1_us": 248.09342739651842,
+      "aer_density": {
+        "0": 0.0,
+        "1": 0.002
+      },
+      "repcode_sim_density": {
+        "0": 0.0077083333333333335,
+        "1": 0.049249999999999995
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    },
+    {
+      "distance": 5,
+      "rounds": 5,
+      "T1_us": 243.43128975713478,
+      "aer_density": {
+        "0": 0.0,
+        "1": 0.0024625000000000003
+      },
+      "repcode_sim_density": {
+        "0": 0.01065,
+        "1": 0.0538625
+      },
+      "provenance": {
+        "source": "target",
+        "readout_asymmetry_measured": true,
+        "missing": [],
+        "notes": [],
+        "unmeasured_defaults": [
+          "n_thermal",
+          "p_reset_residual",
+          "p_exc_ancilla",
+          "p_exc_data",
+          "p_leak",
+          "p_seep"
+        ]
+      }
+    }
+  ],
+  "time": [
+    {
+      "tier": "full",
+      "circuits": 56,
+      "repeats": 3,
+      "shots_total": 2520000,
+      "execution_s": 149.81904,
+      "rep_delay_s": 630.0,
+      "total_s": 779.8190400000001,
+      "total_min": 12.996984000000001,
+      "rep_delay_us": 250.0
+    },
+    {
+      "tier": "minimal",
+      "circuits": 24,
+      "repeats": 1,
+      "shots_total": 144000,
+      "execution_s": 7.101887999999999,
+      "rep_delay_s": 36.0,
+      "total_s": 43.101888,
+      "total_min": 0.7183648,
+      "rep_delay_us": 250.0
+    },
+    {
+      "tier": "standard",
+      "circuits": 40,
+      "repeats": 2,
+      "shots_total": 1200000,
+      "execution_s": 50.22239999999999,
+      "rep_delay_s": 300.0,
+      "total_s": 350.2224,
+      "total_min": 5.83704,
+      "rep_delay_us": 250.0
+    }
+  ],
+  "timing_model": {
+    "t_round_s": 5.600000000000001e-06,
+    "measure_s": 2.652e-06,
+    "reset_s": 2.684e-06,
+    "one_qubit_s": 3.2e-08,
+    "two_qubit_s": 6.8e-08
+  },
+  "checks": 4,
+  "failures": [
+    "damping asymmetry size agrees  d=3",
+    "damping asymmetry size agrees  d=5"
+  ]
+}
