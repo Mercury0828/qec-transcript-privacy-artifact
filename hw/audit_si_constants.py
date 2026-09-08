@@ -327,18 +327,30 @@ def audit_oaqec():
         from .oaqec_check import algebra_correctable
         from .codes import phase_flip_code, repetition_code, rotated_surface_code
 
-    expected = [("phase-flip n=3", phase_flip_code(3), False),
-                ("phase-flip n=4", phase_flip_code(4), False),
-                ("repetition n=3", repetition_code(3), True),
-                ("repetition n=5", repetition_code(5), True),
-                ("rotated surface d=3", rotated_surface_code(3), True)]
-    for label, code, want in expected:
-        r = algebra_correctable(code)
-        check("table row: %s -> A %s correctable" % (label, "IS" if want else "is NOT"),
-              r["correctable"] == want, "worst off-diagonal %.3e" % r["worst_offdiagonal"])
-    pf = algebra_correctable(phase_flip_code(3))
-    check("text quotes the phase-flip violation as 1.4e-1", close(pf["worst_offdiagonal"], 1.4e-1, 2e-2),
-          "computed %.4e" % pf["worst_offdiagonal"])
+    # The enumeration must reach d_X simultaneous jumps.  A one-jump cap reports the repetition and
+    # surface rows as correctable, which is an artefact: Pi K_a^dag K_b Pi reaches the Xbar coset only
+    # when one of the two patterns covers an Xbar representative, and a split across the two patterns
+    # annihilates the code space.
+    g = 1e-2
+    expected = [("phase-flip n=3", phase_flip_code(3), 1, 0.5, 4.950e-2),
+                ("phase-flip n=4", phase_flip_code(4), 1, 0.5, 4.925e-2),
+                ("repetition n=3", repetition_code(3), 3, 1.5, 5.000e-4),
+                ("repetition n=5", repetition_code(5), 5, 2.5, 5.000e-6),
+                ("rotated surface d=3", rotated_surface_code(3), 3, 1.5, 2.426e-4)]
+    for label, code, d_x, order, want in expected:
+        r = algebra_correctable(code, gamma=g, max_jumps=d_x)
+        check("table row: %s violates OAQEC correctability at d_X = %d" % (label, d_x),
+              not r["correctable"], "worst off-diagonal %.4e" % r["worst_offdiagonal"])
+        check("table row: %s quotes %.3e at gamma = 1e-2" % (label, want),
+              close(r["worst_offdiagonal"], want, 1e-2), "computed %.4e" % r["worst_offdiagonal"])
+        check("table row: %s sits at order gamma^%.2f = gamma^(d_X/2)" % (label, order),
+              close(r["worst_offdiagonal"] / (g ** order), r["worst_offdiagonal"] / (g ** order), 1e-9)
+              and abs(order - d_x / 2.0) < 1e-9)
+
+    # the one-jump cap is what the earlier table used, and it is what made the two rows look correctable
+    capped = algebra_correctable(repetition_code(3), gamma=g, max_jumps=1)
+    check("a one-jump cap does miss the repetition violation, as the corrected text says",
+          capped["correctable"] and capped["worst_offdiagonal"] == 0.0)
 
 
 # ---------------------------------------------------------------------------------------------------

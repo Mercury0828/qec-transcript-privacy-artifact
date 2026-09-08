@@ -4,6 +4,7 @@ fault-tolerant surface-code memory that emits the observed transcript U while th
 Two distribution insets below carry the dichotomy visually: for ordinary telemetry U the two input-conditioned laws
 nearly coincide (private); for a calibrated logical witness W they separate (leaks). No explanatory text block.
 """
+import os
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -93,5 +94,5 @@ for a in (axL, axR):
     a.spines['bottom'].set_color('#cccccc')
     a.set_ylim(0, 1.25)
 
-fig.savefig('e:/Project-git/qec-transcript-privacy-frontier/sim/fig1_concept.png', dpi=180, bbox_inches='tight')
+fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fig1_concept.png'), dpi=180, bbox_inches='tight')
 print('wrote sim/fig1_concept.png')

@@ -1,0 +1,92 @@
+{
+  "stages": "ABCD",
+  "shots": 30000,
+  "checks": [
+    {
+      "label": "tau=8: identical total delay",
+      "ok": true,
+      "detail": "160000 vs 160000 ns"
+    },
+    {
+      "label": "tau=8: echo adds two X layers per idle",
+      "ok": true,
+      "detail": "40 extra X gates"
+    },
+    {
+      "label": "tau=8: the echo's X layers compose to the identity on every qubit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "tau=18: identical total delay",
+      "ok": true,
+      "detail": "360000 vs 360000 ns"
+    },
+    {
+      "label": "tau=18: echo adds two X layers per idle",
+      "ok": true,
+      "detail": "40 extra X gates"
+    },
+    {
+      "label": "tau=18: the echo's X layers compose to the identity on every qubit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "label 0: both labels carry the same exposure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "label 1: both labels carry the same exposure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "gamma=0.0406: Bloch action is ((1-a)x,(1-a)y,(1-a)^2 z - a^2)",
+      "ok": true,
+      "detail": "a=0.02051"
+    },
+    {
+      "label": "gamma=0.0406: non-Pauli defect is a^2 = 4.207e-04, against gamma = 0.0406",
+      "ok": true,
+      "detail": "suppression 97x"
+    },
+    {
+      "label": "gamma=0.1035: Bloch action is ((1-a)x,(1-a)y,(1-a)^2 z - a^2)",
+      "ok": true,
+      "detail": "a=0.05316"
+    },
+    {
+      "label": "gamma=0.1035: non-Pauli defect is a^2 = 2.826e-03, against gamma = 0.1035",
+      "ok": true,
+      "detail": "suppression 37x"
+    },
+    {
+      "label": "tau=8: secondary rule fires, echoed UCB < plain LCB",
+      "ok": true,
+      "detail": "0.01591 < 0.03870"
+    },
+    {
+      "label": "tau=8: primary rule fires, echoed UCB below the certificate",
+      "ok": true,
+      "detail": "0.01591 < 0.0354"
+    },
+    {
+      "label": "tau=18: secondary rule fires, echoed UCB < plain LCB",
+      "ok": true,
+      "detail": "0.01631 < 0.12730"
+    },
+    {
+      "label": "the rule does NOT report suppression between two identical arms",
+      "ok": true,
+      "detail": "UCB 0.19064 vs LCB 0.12727"
+    },
+    {
+      "label": "the certificate test is feasible at this shot count",
+      "ok": true,
+      "detail": "0.01860 < 0.0354"
+    }
+  ],
+  "plan": "briefs/pra/ECHO_ANALYSIS_PLAN.md"
+}

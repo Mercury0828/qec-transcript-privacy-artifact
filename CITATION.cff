@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the archived release."
-title: "Execution-transcript privacy for fault-tolerant surface-code memories: code and data"
+title: "Syndrome blindness and its breakdown in a dissipative stabilizer measurement: code and data"
 abstract: >-
-  Circuit construction, submission, analysis and audit code for the transcript-privacy
-  study, together with the raw per-shot detector records from ibm_cleveland and the
-  per-session calibration and acquisition-order metadata needed to reproduce every
-  number in the manuscript.
+  Circuit construction, submission, analysis and audit code, together with the raw
+  per-shot detector records from ibm_cleveland, the per-session calibration, job
+  identifiers and acquisition order, the analysis plan frozen before each of the three
+  acquisitions was submitted, and the analysis outputs every figure and table in the
+  manuscript is generated from.
 type: software
 license: MIT
 authors:
@@ -20,6 +21,7 @@ authors:
 keywords:
   - quantum error correction
   - surface code
-  - side channels
-  - differential privacy
+  - open quantum systems
+  - amplitude damping
   - syndrome extraction
+  - superconducting qubits

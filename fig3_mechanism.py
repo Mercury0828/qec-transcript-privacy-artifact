@@ -11,6 +11,7 @@ cropped so the bottom explanatory text is omitted (that explanation lives in the
 duplication). This script is the design reference; it likewise omits the bottom caption text and keeps only the
 in-panel labels.
 """
+import os
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -68,5 +69,5 @@ for ax, title, kind in [(axA, '(a) Correctable cluster: cancels', 'corr'),
                 fontsize=8.5, color=CHARGED, weight='bold', zorder=7)
 
 fig.subplots_adjust(wspace=0.08, left=0.02, right=0.98, top=0.9, bottom=0.04)
-fig.savefig('e:/Project-git/qec-transcript-privacy-frontier/sim/fig3_mechanism.png', dpi=170, bbox_inches='tight')
+fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fig3_mechanism.png'), dpi=170, bbox_inches='tight')
 print('wrote sim/fig3_mechanism.png')

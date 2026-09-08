@@ -495,7 +495,8 @@ def css_transcript_from_pub(pub_result, rounds, n_ancilla, burn_in=0):
             "n_ancilla": int(n_ancilla), "shots": int(stacked.shape[0])}
 
 
-def build_zmemory_circuit(code, rounds, logical_bit, burn_in=2, idle_ns=0.0, name=None):
+def build_zmemory_circuit(code, rounds, logical_bit, burn_in=2, idle_ns=0.0, name=None,
+                          x_support=None, echo=False):
     """A Z-basis memory that PREPARES in the full code space but RECORDS only the Z checks.
 
     WHY THIS EXISTS.  d_Z -- the minimum weight in the Zbar coset of the stabiliser group -- depends only on
@@ -516,6 +517,16 @@ def build_zmemory_circuit(code, rounds, logical_bit, burn_in=2, idle_ns=0.0, nam
     Z-memory's X-stabiliser outcomes are random in the first round -- does not apply when no X check is
     recorded: after burn-in the state is in the code space, so every recorded Z outcome is deterministic
     absent noise and the first round is already a detector.
+
+    echo SPLITS EACH EXPOSURE AND FLIPS THE DATA QUBITS IN THE MIDDLE AND AT THE END.  The total
+    idle and the relaxation are unchanged; what changes is how much of that relaxation is non-Pauli,
+    which is the quantity the record bound is stated in.  See the comment in idle() for the algebra.
+
+    x_support NAMES WHICH LOGICAL-X REPRESENTATIVE LABELS THE RUN, and defaults to code.x_logical().  The
+    coset has more than one member and they are not interchangeable on hardware even though they are in the
+    ideal description.  For code_412_light, Xbar = X0X2 touches only the A pair while Xbar*S_X = X1X3 touches
+    only the B pair, and both send the prepared state to the same target, so which one is used is a control
+    on where a preparation-stage imprint lands rather than a change of experiment.
     """
     z_rows = [np.flatnonzero(r).tolist() for r in code.z_stabilizers]
     x_rows = [] if code.x_stabilizers is None else [np.flatnonzero(r).tolist() for r in code.x_stabilizers]
@@ -536,9 +547,27 @@ def build_zmemory_circuit(code, rounds, logical_bit, burn_in=2, idle_ns=0.0, nam
     def idle():
         if not idle_ns:
             return
-        for q in data:
-            circ.delay(int(round(idle_ns)), q, unit="ns")
-        circ.barrier()
+        if not echo:
+            for q in data:
+                circ.delay(int(round(idle_ns)), q, unit="ns")
+            circ.barrier()
+            return
+        # Split the exposure and flip the data qubits in the middle and again at the end.  The two
+        # X layers compose to the identity, so the recorded checks see the same Pauli frame and the
+        # code state is untouched; what changes is the character of the relaxation, not its amount.
+        # Amplitude damping of strength a on each half gives, in the Bloch picture,
+        #     (x, y, z) -> ((1-a)x, (1-a)y, (1-a)^2 z - a^2),
+        # whose distance to the Pauli channel with the same contractions is exactly a^2, against
+        # gamma = 1 - (1-a)^2 for the same total exposure left alone.  The relaxation is unchanged;
+        # only its non-Pauli part is suppressed, and that is the only part the bound charges.
+        half = int(round(idle_ns / 2.0))
+        for _ in range(2):
+            for q in data:
+                circ.delay(half, q, unit="ns")
+            circ.barrier()
+            for q in data:
+                circ.x(q)
+            circ.barrier()
 
     def full_round(creg):
         circ.reset(z_anc + x_anc)
@@ -572,7 +601,9 @@ def build_zmemory_circuit(code, rounds, logical_bit, burn_in=2, idle_ns=0.0, nam
     for creg in burn_regs:
         full_round(creg)
     if logical_bit:
-        for q in np.flatnonzero(code.x_logical()).tolist():
+        support = (np.flatnonzero(code.x_logical()).tolist() if x_support is None
+                   else [int(q) for q in x_support])
+        for q in support:
             circ.x(data[q])
     for creg in rec_regs:
         z_round(creg)

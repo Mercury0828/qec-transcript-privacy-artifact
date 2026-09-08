@@ -1,0 +1,97 @@
+{
+  "stages": "ABCD",
+  "shots": 50000,
+  "checks": [
+    {
+      "label": "X_1X_3 = Xbar * S_X up to phase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the code's own x_logical() is X_0X_2",
+      "ok": true,
+      "detail": "[0, 2]"
+    },
+    {
+      "label": "X_1X_3 commutes with A = Z0Z2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "X_1X_3 commutes with B = Z1Z3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "X_1X_3 commutes with S_X",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "X_1X_3 anticommutes with Zbar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "both representatives send the prepared mixture to the SAME state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "on a damped state the two representatives differ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "X_0X_2: the label gate lands on data qubits [0, 2]",
+      "ok": true,
+      "detail": "got [0, 2]"
+    },
+    {
+      "label": "X_1X_3: the label gate lands on data qubits [1, 3]",
+      "ok": true,
+      "detail": "got [1, 3]"
+    },
+    {
+      "label": "identical two-qubit gate count",
+      "ok": true,
+      "detail": "28 vs 28"
+    },
+    {
+      "label": "identical single-qubit X count",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "label": "identical circuit depth",
+      "ok": true,
+      "detail": "35 vs 35"
+    },
+    {
+      "label": "label 0 carries no logical X for either gate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "decision rule returns 'preparation'",
+      "ok": true,
+      "detail": "got 'preparation'"
+    },
+    {
+      "label": "decision rule returns 'hardware'",
+      "ok": true,
+      "detail": "got 'hardware'"
+    },
+    {
+      "label": "a signal of the observed size is resolved above zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the two hypotheses do not overlap",
+      "ok": true,
+      "detail": "gap 0.03953"
+    }
+  ],
+  "plan": "briefs/pra/CONTROL_ANALYSIS_PLAN.md"
+}

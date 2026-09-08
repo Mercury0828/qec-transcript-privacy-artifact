@@ -1,0 +1,396 @@
+{
+  "tag": "e7-dryrun",
+  "backend": "fake_torino",
+  "rehearsal": true,
+  "interleave_seed": 20260908,
+  "interleave_seed_base": 20260907,
+  "label_balance_first_half": 0.4,
+  "config": {
+    "backend": "ibm_cleveland",
+    "fake": true,
+    "instance": null,
+    "instance_name": null,
+    "rep_delay_us": 50.0,
+    "interleave_seed": 20260907,
+    "optimization_level": 1,
+    "max_shots": 100000,
+    "no_null": true,
+    "no_dz2": false,
+    "mode": "echo",
+    "zmem_line": null,
+    "outdir": "E:\\Project-git\\qec-transcript-privacy-frontier\\sim\\hw\\hw_data",
+    "tag": "e7-dryrun",
+    "dry_run": true,
+    "force": false
+  },
+  "allocation_at_submission": null,
+  "exposures_us": [
+    0.0,
+    3.0,
+    8.0,
+    18.0,
+    35.0,
+    60.0
+  ],
+  "burn_in": 2,
+  "idle_where": "pre_check",
+  "calibration": {
+    "t_2q_ns": 68.0,
+    "t_meas_ns": 1560.0,
+    "t_reset_ns": 1708.0
+  },
+  "arms": [
+    {
+      "arm": "pl",
+      "rounds": 3,
+      "d_Z": 2,
+      "shots": {
+        "8.0": 200000,
+        "18.0": 200000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        8.0,
+        18.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 3404.0
+    },
+    {
+      "arm": "ec",
+      "rounds": 3,
+      "d_Z": 2,
+      "shots": {
+        "8.0": 200000,
+        "18.0": 200000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        8.0,
+        18.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 3404.0
+    },
+    {
+      "arm": "nulle",
+      "rounds": 3,
+      "d_Z": 0,
+      "shots": {
+        "18.0": 20000
+      },
+      "pinned": true,
+      "kind": "zmem",
+      "exposures_us": [
+        18.0
+      ],
+      "code_n": 4,
+      "burn_in": 2,
+      "round_ns": 3404.0
+    }
+  ],
+  "lines": {
+    "pl": [
+      63,
+      73,
+      82,
+      81,
+      80,
+      92,
+      99
+    ],
+    "ec": [
+      63,
+      73,
+      82,
+      81,
+      80,
+      92,
+      99
+    ],
+    "nulle": [
+      63,
+      73,
+      82,
+      81,
+      80,
+      92,
+      99
+    ]
+  },
+  "line_stats": {
+    "pl": {
+      "length": 7,
+      "physical_qubits": [
+        63,
+        73,
+        82,
+        81,
+        80,
+        92,
+        99
+      ],
+      "data_qubits": [
+        63,
+        80,
+        82,
+        99
+      ],
+      "t1_us_min": 154.59493999167094,
+      "t1_us_max": 163.3963444859047,
+      "t1_us_median": 157.48105566558846,
+      "t1_spread": 1.0569320347399984,
+      "readout_err_max": 0.053955078125,
+      "n_paths_considered": 1254,
+      "qubit_calibration_at_submission": {
+        "63": {
+          "t1_us": 156.65449885394972,
+          "t2_us": 162.48710378309116,
+          "readout_err": 0.04052734375
+        },
+        "73": {
+          "t1_us": 261.2377807385481,
+          "t2_us": 113.01724235324616,
+          "readout_err": 0.010009765625
+        },
+        "82": {
+          "t1_us": 157.48105566558846,
+          "t2_us": 122.51591350966734,
+          "readout_err": 0.053955078125
+        },
+        "81": {
+          "t1_us": 231.29244598716062,
+          "t2_us": 203.02327609255238,
+          "readout_err": 0.00537109375
+        },
+        "80": {
+          "t1_us": 163.3963444859047,
+          "t2_us": 27.784766241489784,
+          "readout_err": 0.02294921875
+        },
+        "92": {
+          "t1_us": 212.4644025034231,
+          "t2_us": 140.938949034492,
+          "readout_err": 0.009033203125
+        },
+        "99": {
+          "t1_us": 154.59493999167094,
+          "t2_us": 110.7253146059788,
+          "readout_err": 0.009521484375
+        }
+      }
+    },
+    "ec": {
+      "length": 7,
+      "physical_qubits": [
+        63,
+        73,
+        82,
+        81,
+        80,
+        92,
+        99
+      ],
+      "data_qubits": [
+        63,
+        80,
+        82,
+        99
+      ],
+      "t1_us_min": 154.59493999167094,
+      "t1_us_max": 163.3963444859047,
+      "t1_us_median": 157.48105566558846,
+      "t1_spread": 1.0569320347399984,
+      "readout_err_max": 0.053955078125,
+      "n_paths_considered": 1254,
+      "qubit_calibration_at_submission": {
+        "63": {
+          "t1_us": 156.65449885394972,
+          "t2_us": 162.48710378309116,
+          "readout_err": 0.04052734375
+        },
+        "73": {
+          "t1_us": 261.2377807385481,
+          "t2_us": 113.01724235324616,
+          "readout_err": 0.010009765625
+        },
+        "82": {
+          "t1_us": 157.48105566558846,
+          "t2_us": 122.51591350966734,
+          "readout_err": 0.053955078125
+        },
+        "81": {
+          "t1_us": 231.29244598716062,
+          "t2_us": 203.02327609255238,
+          "readout_err": 0.00537109375
+        },
+        "80": {
+          "t1_us": 163.3963444859047,
+          "t2_us": 27.784766241489784,
+          "readout_err": 0.02294921875
+        },
+        "92": {
+          "t1_us": 212.4644025034231,
+          "t2_us": 140.938949034492,
+          "readout_err": 0.009033203125
+        },
+        "99": {
+          "t1_us": 154.59493999167094,
+          "t2_us": 110.7253146059788,
+          "readout_err": 0.009521484375
+        }
+      }
+    },
+    "nulle": {
+      "length": 7,
+      "physical_qubits": [
+        63,
+        73,
+        82,
+        81,
+        80,
+        92,
+        99
+      ],
+      "data_qubits": [
+        63,
+        80,
+        82,
+        99
+      ],
+      "t1_us_min": 154.59493999167094,
+      "t1_us_max": 163.3963444859047,
+      "t1_us_median": 157.48105566558846,
+      "t1_spread": 1.0569320347399984,
+      "readout_err_max": 0.053955078125,
+      "n_paths_considered": 1254,
+      "qubit_calibration_at_submission": {
+        "63": {
+          "t1_us": 156.65449885394972,
+          "t2_us": 162.48710378309116,
+          "readout_err": 0.04052734375
+        },
+        "73": {
+          "t1_us": 261.2377807385481,
+          "t2_us": 113.01724235324616,
+          "readout_err": 0.010009765625
+        },
+        "82": {
+          "t1_us": 157.48105566558846,
+          "t2_us": 122.51591350966734,
+          "readout_err": 0.053955078125
+        },
+        "81": {
+          "t1_us": 231.29244598716062,
+          "t2_us": 203.02327609255238,
+          "readout_err": 0.00537109375
+        },
+        "80": {
+          "t1_us": 163.3963444859047,
+          "t2_us": 27.784766241489784,
+          "readout_err": 0.02294921875
+        },
+        "92": {
+          "t1_us": 212.4644025034231,
+          "t2_us": 140.938949034492,
+          "readout_err": 0.009033203125
+        },
+        "99": {
+          "t1_us": 154.59493999167094,
+          "t2_us": 110.7253146059788,
+          "readout_err": 0.009521484375
+        }
+      }
+    }
+  },
+  "gamma_note": "gamma(tau) = 1 - exp(-round_ns(tau)/T1); round_ns from calibration above",
+  "estimated_qpu_seconds": 174.47280000000003,
+  "n_circuits": 10,
+  "label_circuit_asymmetries": [],
+  "submission_order": [
+    {
+      "index": 0,
+      "arm": "pl",
+      "tau_us": 18.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 200000
+    },
+    {
+      "index": 1,
+      "arm": "pl",
+      "tau_us": 8.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 200000
+    },
+    {
+      "index": 2,
+      "arm": "pl",
+      "tau_us": 8.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 200000
+    },
+    {
+      "index": 3,
+      "arm": "nulle",
+      "tau_us": 18.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 20000
+    },
+    {
+      "index": 4,
+      "arm": "ec",
+      "tau_us": 8.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 200000
+    },
+    {
+      "index": 5,
+      "arm": "ec",
+      "tau_us": 18.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 200000
+    },
+    {
+      "index": 6,
+      "arm": "ec",
+      "tau_us": 18.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 200000
+    },
+    {
+      "index": 7,
+      "arm": "pl",
+      "tau_us": 18.0,
+      "bit": 1,
+      "prepared_bit": 1,
+      "shots": 200000
+    },
+    {
+      "index": 8,
+      "arm": "ec",
+      "tau_us": 8.0,
+      "bit": 0,
+      "prepared_bit": 0,
+      "shots": 200000
+    },
+    {
+      "index": 9,
+      "arm": "nulle",
+      "tau_us": 18.0,
+      "bit": 1,
+      "prepared_bit": 0,
+      "shots": 20000
+    }
+  ]
+}

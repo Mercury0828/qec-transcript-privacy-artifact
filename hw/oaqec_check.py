@@ -157,6 +157,40 @@ def private_algebra_does_not_hide_the_label():
             "conclusion": "private algebra does NOT imply basis-label secrecy"}
 
 
+def x_distance(code):
+    """Minimum weight of the Xbar coset, which is the order at which the OAQEC condition first breaks."""
+    try:
+        from coset_distances import coset_distances
+    except ImportError:
+        from .coset_distances import coset_distances
+    return coset_distances(code)["d_X"]
+
+
+def violation_order(code, d_x, gammas=(1e-3, 1e-4)):
+    """Leading order and coefficient of the largest |Xbar|,|Ybar| component, as a power of gamma.
+
+    Pi K_a^dag K_b Pi acquires an Xbar component once one of the two jump patterns covers a representative
+    of the Xbar coset.  A split across the two patterns does not suffice: for the repetition code, a=\{1\}
+    and b=\{2,3\} annihilates the code space, because sigma^- kills |0> on one side and sigma^+ kills |1> on
+    the other.  So the cap must reach d_X simultaneous jumps, and deeper patterns are impossible since
+    d_X <= n.
+    """
+    import math
+    cap = int(d_x)
+    pts = []
+    for g in gammas:
+        r = algebra_correctable(code, gamma=g, max_jumps=cap)
+        if r["worst_offdiagonal"] > 0:
+            pts.append((g, r["worst_offdiagonal"]))
+    if len(pts) < 2:
+        return {"order": None, "coefficient": None, "cap": cap, "points": pts}
+    (g0, v0), (g1, v1) = pts[-2], pts[-1]
+    order = math.log(v0 / v1) / math.log(g0 / g1)
+    coeff = v1 / (g1 ** order)
+    return {"order": order, "coefficient": coeff, "cap": cap, "points": pts,
+            "worst_at_1e-2": pts[0][1] if pts else None}
+
+
 def main():
     sep = private_algebra_does_not_hide_the_label()
     print("Private algebra vs basis-label secrecy (the two are not the same notion)")
@@ -167,24 +201,30 @@ def main():
 
     print("OAQEC correctability of the logical Z-algebra A = span{I_L, Zbar}")
     print("condition: Pi K_a^dag K_b Pi in A' = A, i.e. no Xbar or Ybar component\n")
-    print("(Kraus patterns capped at one simultaneous jump; a violation inside the cap already decides NO)")
-    print("%-24s %-6s %14s   %s" % ("code", "d_Z", "max |X|,|Y|", "A correctable?"))
+    print("Jump patterns are enumerated to d_X simultaneous jumps, which is where the leading term lives:")
+    print("Pi K_a^dag K_b Pi reaches the Xbar coset only when one pattern covers an Xbar representative.")
+    print("%-24s %-5s %-5s %13s %13s   %s"
+          % ("code", "d_Z", "d_X", "max|X|,|Y|", "fitted order", "A correctable?"))
     cases = ([("phase-flip n=%d" % k, phase_flip_code(k)) for k in (3, 4)]
              + [("repetition n=%d" % k, repetition_code(k)) for k in (3, 5)]
              + [("rotated surface d=3", rotated_surface_code(3))])
     rows = []
     for label, code in cases:
-        r = algebra_correctable(code)
-        rows.append((label, code, r))
-        print("%-24s %-6d %14.3e   %s"
-              % (label, code.leak_order(), r["worst_offdiagonal"],
+        d_x = x_distance(code)
+        v = violation_order(code, d_x)
+        r = algebra_correctable(code, gamma=1e-2, max_jumps=v["cap"])
+        rows.append((label, code, r, d_x, v))
+        print("%-24s %-5d %-5d %13.3e %13s   %s"
+              % (label, code.leak_order(), d_x, r["worst_offdiagonal"],
+                 "gamma^%.2f" % v["order"] if v["order"] else "---",
                  "YES" if r["correctable"] else "NO"))
 
-    pf = [r for lbl, c, r in rows if lbl.startswith("phase-flip")]
     print("")
-    if pf and not any(r["correctable"] for r in pf):
-        print("The phase-flip family fails this condition: a single-qubit jump K_1 = |0><1| contributes an")
-        print("Xbar component, because every single-qubit X lies in the coset Xbar*S when d_X = 1.")
+    print("No code here is exactly correctable.  The violation appears at order gamma^(d_X/2), with")
+    print("coefficient 1/2 for the repetition family and 1/4 for the rotated surface code.  An earlier")
+    print("version of this table capped the enumeration at one simultaneous jump and therefore printed")
+    print("the repetition and surface rows as correctable; one jump cannot cover an Xbar representative.")
+    print("The order is set by d_X, whereas the transcript quantity this paper bounds is set by d_Z.")
     print("")
     print("SCOPE.  The table asks whether the Zbar observable is recoverable on the OUTPUT side of the")
     print("physical damping channel.  That is a different cut from the syndrome-only transcript this")

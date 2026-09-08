@@ -49,11 +49,12 @@ PRUNE = 1e-18          # branches below this probability contribute below double
 def _apply_1q(rho, op, q, n):
     """Apply a 2x2 operator on qubit q (little-endian) to an n-qubit operator rho, as op . rho."""
     dim = 1 << n
+    axis = n - 1 - q                                      # reshape axis 0 is the most significant bit
     rho = rho.reshape([2] * n + [dim])
-    rho = np.moveaxis(rho, q, 0).reshape(2, -1)
+    rho = np.moveaxis(rho, axis, 0).reshape(2, -1)
     rho = op @ rho
     rho = rho.reshape([2] + [2] * (n - 1) + [dim])
-    rho = np.moveaxis(rho, 0, q).reshape(dim, dim)
+    rho = np.moveaxis(rho, 0, axis).reshape(dim, dim)
     return rho
 
 

@@ -132,6 +132,36 @@ DISCRIMINATOR_ARMS = (
 # acquisition rather than physics would show up here.
 DZ2_NULL_ARM = ("nulldz2", code_412_light, 3, 0, {3.0: 60000}, True, "zmem")
 
+# The label-gate-support control (e6).  Xbar*S_X = X_1X_3, so the logical-X coset holds a representative
+# supported on the B pair, and on the prepared mixture the two representatives give the SAME state:
+# X_0X_2 varrho_0 X_0X_2 = X_1X_3 varrho_0 X_1X_3 exactly.  On a state that has already picked up local
+# noise they do not, and the induced local difference mirrors: delta_A = eta, delta_B = 0 for X_0X_2 and
+# delta_A = 0, delta_B = eta for X_1X_3.  So the excess follows the gate if it is a preparation-stage
+# effect and stays on A if it is attached to the A-pair hardware.  Both gates are transversal single-qubit
+# X on the pinned line, so the two arms have identical depth and two-qubit count -- checked in stage B of
+# validate_e6_offline.py, not assumed here.  Design frozen in briefs/pra/CONTROL_ANALYSIS_PLAN.md.
+CONTROL_X_SUPPORT = {"gA": (0, 2), "gB": (1, 3)}
+
+# The echo run (e7).  Splitting each exposure and flipping the data qubits in the middle and again
+# at the end leaves the total idle, the relaxation and the Pauli frame alone, and changes only how
+# far the idle channel sits from a Pauli channel: a^2 per half-exposure instead of
+# gamma = 1 - (1-a)^2 for the whole.  That quantity is the one the record bound is stated in, so if
+# the bound's mechanism is the operative one the record's label dependence should collapse at fixed
+# exposure.  tau = 8 us is where the finite-instance certificate and the measurement resolution
+# meet.  Design frozen in briefs/pra/ECHO_ANALYSIS_PLAN.md.
+ECHO_ARMS_SET = {"ec", "nulle"}
+ECHO_ARMS = (
+    ("pl", code_412_light, 3, 2, {8.0: 200000, 18.0: 200000}, True, "zmem"),
+    ("ec", code_412_light, 3, 2, {8.0: 200000, 18.0: 200000}, True, "zmem"),
+)
+ECHO_NULL_ARM = ("nulle", code_412_light, 3, 0, {18.0: 20000}, True, "zmem")
+CONTROL_ARMS = (
+    ("gA", code_412_light, 3, 2, {35.0: 100000, 60.0: 100000}, True, "zmem"),
+    ("gB", code_412_light, 3, 2, {35.0: 100000, 60.0: 100000}, True, "zmem"),
+)
+# The null for the control, on the same layout and at the primary exposure.
+CONTROL_NULL_ARM = ("nullg", code_412_light, 3, 0, {60.0: 20000}, True, "zmem")
+
 # The on-device null: the same logical class acquired twice under two labels.  `bit_override` is what is
 # actually prepared; `bit` is only the label the estimator is given.
 # Two null cells, not one: the same logical class under two labels at the shortest AND the longest
@@ -314,15 +344,61 @@ def uniform_t1_line(backend, length=7, candidates=60, seed=0):
         return (spread, float(np.mean([ro_err(q) for q in path])))
 
     best = min(paths, key=score)
+    return _line_stats(best, length, len(paths), t1_us, ro_err)
+
+
+def pinned_zmem_line(backend, line):
+    """Stats for an EXPLICIT path, so a control can be acquired on the same qubits as an earlier run.
+
+    Re-selecting by today's calibration is right for a fresh measurement and wrong for a control: the
+    comparison being made is between two arms on the SAME hardware, and tying it to the line the original
+    result was taken on is what lets the two be read together.  The edges are checked here rather than
+    trusted, because a path that was adjacent last month need not be in today's coupling map.
+    """
+    import numpy as np
+
+    target = backend.target
+
+    def t1_us(q):
+        try:
+            v = target.qubit_properties[q].t1
+            return float(v) * 1e6 if v and np.isfinite(v) else float("nan")
+        except Exception:
+            return float("nan")
+
+    def ro_err(q):
+        try:
+            e = getattr(target["measure"][(q,)], "error", None)
+            return float(e) if e is not None and np.isfinite(e) else 1.0
+        except Exception:
+            return 1.0
+
+    line = [int(q) for q in line]
+    if len(line) != 7 or len(set(line)) != 7:
+        raise SystemExit("--zmem-line needs seven distinct qubits")
+    edges = {frozenset(e) for e in backend.coupling_map.get_edges()}
+    layout = zmem_line_layout(line)
+    needed = [(layout[0], layout[4]), (layout[2], layout[4]),
+              (layout[1], layout[5]), (layout[3], layout[5])]
+    missing = [f"{a}-{b}" for a, b in needed if frozenset((a, b)) not in edges]
+    if missing:
+        raise SystemExit("pinned line lacks the recorded checks' edges: " + ", ".join(missing))
+    st = _line_stats(line, 7, 0, t1_us, ro_err)[1]
+    st["pinned"] = True
+    return line, st
+
+
+def _line_stats(best, length, n_paths, t1_us, ro_err):
+    import numpy as np
     data = [best[0], best[4], best[2], best[6]]
     t1s = [t1_us(q) for q in data]
-    stats = {"length": length, "physical_qubits": best, "data_qubits": data,
+    stats = {"length": length, "physical_qubits": list(best), "data_qubits": data,
              "t1_us_min": float(min(t1s)), "t1_us_max": float(max(t1s)),
              "t1_us_median": float(sorted(t1s)[len(t1s) // 2]),
              "t1_spread": float(max(t1s) / min(t1s)),
              "readout_err_max": float(max(ro_err(q) for q in best)),
-             "n_paths_considered": len(paths)}
-    return best, stats
+             "n_paths_considered": n_paths}
+    return list(best), stats
 
 
 def round_durations(backend):
@@ -371,7 +447,9 @@ def plan(interleave_seed=None, include_null=True, arms=ARMS):
 
 
 def factory_for(label):
-    for lab, factory, _r, _d, _s, _p, _k in ARMS + DISCRIMINATOR_ARMS + (DZ2_NULL_ARM, NULL_ARM):
+    for lab, factory, _r, _d, _s, _p, _k in (ARMS + DISCRIMINATOR_ARMS + CONTROL_ARMS + ECHO_ARMS
+                                             + (DZ2_NULL_ARM, CONTROL_NULL_ARM, ECHO_NULL_ARM,
+                                                NULL_ARM)):
         if lab == label:
             return factory
     raise KeyError(label)
@@ -473,9 +551,13 @@ def main():
     ap.add_argument("--max-shots", type=int, default=100000, help="split a cell across pubs above this")
     ap.add_argument("--no-null", action="store_true")
     ap.add_argument("--no-dz2", action="store_true", help="drop the [[4,1,2]] d_Z=2 arm")
-    ap.add_argument("--mode", default="sweep", choices=("sweep", "discriminator"),
+    ap.add_argument("--mode", default="sweep", choices=("sweep", "discriminator", "control", "echo"),
                     help="sweep: the exposure sweep. discriminator: the d_Z=2 rounds sweep "
-                         "that locates the additive leak seen in e5c")
+                         "that locates the additive leak seen in e5c. control: the "
+                         "label-gate-support control, X_0X_2 against X_1X_3")
+    ap.add_argument("--zmem-line", default=None,
+                    help="pin the seven-qubit zmem path, e.g. 58,71,70,69,78,89,90; without it the "
+                         "path is re-selected from today's calibration, which is wrong for a control")
     ap.add_argument("--outdir", default=os.path.join(HERE, "hw_data"))
     ap.add_argument("--tag", default="e5b-" + time.strftime("%Y%m%d-%H%M%S"))
     ap.add_argument("--dry-run", action="store_true")
@@ -484,8 +566,13 @@ def main():
     args = ap.parse_args()
 
     if not args.dry_run:
-        extra = ((("validate_dz2_discriminator.json", "validate_dz2_discriminator.py"),)
-                 if args.mode == "discriminator" else ())
+        extra = ()
+        if args.mode == "discriminator":
+            extra = (("validate_dz2_discriminator.json", "validate_dz2_discriminator.py"),)
+        elif args.mode == "control":
+            extra = (("validate_e6_offline.json", "validate_e6_offline.py"),)
+        elif args.mode == "echo":
+            extra = (("validate_e7_offline.json", "validate_e7_offline.py"),)
         require_offline_validation(args.force, extra_reports=extra)
 
     meta_usage = None
@@ -519,6 +606,12 @@ def main():
     if args.mode == "discriminator":
         arms = DISCRIMINATOR_ARMS + (DZ2_NULL_ARM,)
         args.no_null = True                           # the discriminator brings its own, on the right layout
+    elif args.mode == "control":
+        arms = CONTROL_ARMS + (CONTROL_NULL_ARM,)
+        args.no_null = True                           # likewise: the control's null is on its own layout
+    elif args.mode == "echo":
+        arms = ECHO_ARMS + (ECHO_NULL_ARM,)
+        args.no_null = True
     else:
         arms = tuple(a for a in ARMS if not (args.no_dz2 and a[6] == "zmem"))
     seed_used = args.interleave_seed
@@ -543,7 +636,8 @@ def main():
         code = factory()
         if kind == "zmem":
             if zmem_path is None:
-                zmem_path = uniform_t1_line(backend, length=7, seed=0)
+                zmem_path = (pinned_zmem_line(backend, args.zmem_line.split(",")) if args.zmem_line
+                             else uniform_t1_line(backend, length=7, seed=0))
             line, st = zmem_path
             print("   {:8s} path {}  data T1 {:.0f}-{:.0f} us  spread {:.2f}x  ({} paths considered)"
                   .format(label, line, st["t1_us_min"], st["t1_us_max"], st["t1_spread"],
@@ -562,7 +656,11 @@ def main():
         code = factory_for(j["arm"])()
         if j["kind"] == "zmem":
             circ = build_zmemory_circuit(code, j["rounds"], j["prepared_bit"], burn_in=BURN_IN,
-                                         idle_ns=j["tau_us"] * 1000.0)
+                                         idle_ns=j["tau_us"] * 1000.0,
+                                         x_support=CONTROL_X_SUPPORT.get(j["arm"]),
+                                         echo=j["arm"] in ECHO_ARMS_SET)
+            j["x_support"] = list(CONTROL_X_SUPPORT.get(j["arm"], ()))
+            j["echo"] = j["arm"] in ECHO_ARMS_SET
         else:
             circ = build_css_memory_circuit(code, j["rounds"], j["prepared_bit"], prep="post_burn",
                                             burn_in=BURN_IN, idle_ns=j["tau_us"] * 1000.0,

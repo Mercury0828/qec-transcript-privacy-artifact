@@ -1,6 +1,6 @@
 {
-  "title": "Execution-transcript privacy for fault-tolerant surface-code memories: code and data",
-  "description": "<p>Everything needed to reproduce the numbers in <em>Execution-transcript privacy for fault-tolerant surface-code memories</em>: circuit construction, job submission, analysis and audit code, together with the raw per-shot detector records from <code>ibm_cleveland</code> and the per-session calibration, job identifiers and realised acquisition order.</p><p><code>hw/audit_si_constants.py</code> re-derives every constant, threshold, measured slope and certificate number quoted in the manuscript and fails if any does not reproduce. <code>hw/validate_e5_offline.py</code> rehearses the hardware experiment end to end against simulated transcripts, and the submitter refuses to run unless that rehearsal is current and passing.</p><p>No credentials are included. Running the hardware scripts requires your own IBM Quantum account and allocation.</p>",
+  "title": "Syndrome blindness and its breakdown in a dissipative stabilizer measurement: code and data",
+  "description": "<p>Everything needed to reproduce the numbers in <em>Syndrome blindness and its breakdown in a dissipative stabilizer measurement</em>: circuit construction, job submission, analysis and audit code, together with the raw per-shot detector records from <code>ibm_cleveland</code> and the per-session calibration, job identifiers and realised acquisition order.</p><p>Each of the three hardware acquisitions -- the exposure sweep, the support-swap control and the echo run -- was governed by a plan frozen before submission, and those plans ship in <code>briefs/pra/</code> alongside the analysis outputs that every figure and table is built from. The figure and table scripts read those outputs and never a retyped number.</p><p><code>hw/audit_si_constants.py</code> re-derives every constant, threshold, measured slope and certificate number quoted in the manuscript and fails if any does not reproduce. <code>hw/validate_e5_offline.py</code>, <code>validate_e6_offline.py</code> and <code>validate_e7_offline.py</code> rehearse each acquisition end to end against simulated transcripts, and the submitter refuses to run unless the rehearsal is current and passing.</p><p>No credentials are included. Running the hardware scripts requires your own IBM Quantum account and allocation.</p>",
   "creators": [
     {
       "name": "Shen, Jiachen",
@@ -19,9 +19,10 @@
   "keywords": [
     "quantum error correction",
     "surface code",
-    "side channels",
-    "differential privacy",
+    "open quantum systems",
+    "amplitude damping",
     "syndrome extraction",
+    "superconducting qubits",
     "fault tolerance"
   ],
   "related_identifiers": [
